@@ -24,6 +24,7 @@ import {
 import { useAuth } from "../lib/AuthContext";
 import { subscribeToMetrics, subscribeToAlerts, subscribeToLogs, disconnectSocket } from "../lib/socket";
 import LogAnalysisForm from "../components/LogAnalysisForm";
+import AnimatedPipeline from "../components/AnimatedPipeline";
 import JenkinsBuildStatus from "../components/JenkinsBuildStatus";
 import JenkinsBuildHistory from "../components/JenkinsBuildHistory";
 import JenkinsStatistics from "../components/JenkinsStatistics";
@@ -485,7 +486,7 @@ function Dashboard() {
         className="glass-panel relative overflow-hidden rounded-[32px] p-6 sm:p-8"
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(89,246,210,0.15),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(103,164,255,0.16),transparent_30%)]" />
-        <div className="relative flex flex-col gap-8">
+        <div className="relative flex flex-col gap-8"><AnimatedPipeline/>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div className="space-y-4">
               <p className="text-sm uppercase tracking-[0.4em] text-aurora">

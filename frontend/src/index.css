@@ -50,3 +50,23 @@ table{width:100%;border-collapse:collapse}th{color:#64748b;font-size:12px;text-t
 td{padding:12px;border-bottom:1px solid #eef2f7;color:#0b1220}
 tr{transition:background-color .15s ease}tr:hover{background:#f8fafc}
 h1,h2,h3{letter-spacing:-.02em}
+
+/* === Visible animations (vavensoft-style) === */
+@keyframes dh-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+main>*,section>*{animation:dh-rise .7s cubic-bezier(.22,1,.36,1) both}
+main>*:nth-child(2){animation-delay:.08s}main>*:nth-child(3){animation-delay:.16s}main>*:nth-child(4){animation-delay:.24s}
+.glass-panel{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.glass-panel:hover{transform:translateY(-3px)}
+nav a{position:relative;transition:all .2s ease}nav a:hover{transform:translateX(4px)}
+.dh-pipeline{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:22px;margin:18px 0;box-shadow:0 10px 30px rgba(11,18,32,.05)}
+.dh-pipeline-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.dh-pipeline-head span{font-size:11px;letter-spacing:.25em;color:#64748b}.dh-pipeline-head b{color:#0b76e1;font-size:18px}
+.dh-track{height:6px;background:#e8f2fd;border-radius:99px;overflow:hidden}
+.dh-fill{height:100%;background:#0b76e1;border-radius:99px;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.dh-stages{display:flex;justify-content:space-between;margin-top:16px;gap:8px}
+.dh-stage{text-align:center;flex:1;color:#94a3b8;transition:all .4s ease}
+.dh-stage span{display:grid;place-items:center;width:42px;height:42px;margin:0 auto;border-radius:50%;background:#f1f5f9;border:2px solid #e2e8f0;font-weight:800;transition:all .4s ease}
+.dh-stage p{font-size:12px;font-weight:700;margin-top:8px}
+.dh-stage.on{color:#0b1220}.dh-stage.on span{background:#0b76e1;border-color:#0b76e1;color:#fff}
+.dh-stage.now span{transform:scale(1.18);box-shadow:0 0 0 8px rgba(11,118,225,.15)}
+.dh-segments{display:flex;gap:6px;margin-top:18px}.dh-segments i{height:4px;flex:1;background:#e2e8f0;border-radius:99px;transition:background .4s ease}.dh-segments i.on{background:#0b76e1}
