@@ -1,145 +1,68 @@
-# PulseOps Control Center
+# DevOps Hub
 
-PulseOps is a mini DevOps control center built for demos, coursework, and portfolio use. It includes:
+One-click deployment of GitHub projects to AWS EC2 with Docker, with a live DevOps monitoring dashboard.
 
-- React + Tailwind + Framer Motion frontend with a dark glassmorphism dashboard
-- Node.js + Express backend with JWT authentication
-- MongoDB-backed user and dashboard state
-- Google OAuth 2.0 authentication
-- Dockerized frontend, backend, and database
-- GitHub Actions workflow for build, lint, and container image checks
+Connect GitHub and AWS, select a repository, and DevOps Hub creates an EC2 server, builds the Docker image, runs the container, and shows deployment status, logs and metrics in one dashboard. Jenkins CI/CD integration is optional.
 
-## Features
+## Architecture
 
-- User authentication (email/password and Google OAuth)
-- CI/CD pipeline status
-- Deployment logs and error logs
-- Live infrastructure metrics cards and charts
-- Deploy, restart, and rollback actions
-- Alert feed for failures and recommendations
-- Auto-refresh dashboard for demo readiness
-- Protected dashboard routes
-- **AI-Based Failure Prediction** - Real-time log analysis with OpenAI for failure prediction, severity classification, and fix suggestions
-
-## Authentication Setup
-
-### Google OAuth Setup
-
-1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select an existing one
-3. Enable the Google+ API
-4. Create OAuth 2.0 credentials (Web application)
-5. Add authorized redirect URIs:
-   - `http://localhost:5173` (development)
-   - Your production domain (for deployment)
-6. Copy the Client ID and Client Secret
-
-### Environment Configuration
-
-Update environment files with your Google OAuth credentials:
-
-**Backend (.env):**
 ```
-GOOGLE_CLIENT_ID=your-google-client-id
-GOOGLE_CLIENT_SECRET=your-google-client-secret
-JWT_SECRET=your-secret-key
-OPENAI_API_KEY=your-openai-api-key
+[ Frontend ]  ->  [ Backend ]  ->  [ MongoDB ]
+ React/Vite       Node/Express     users, deployments,
+ port 5173        port 5000        logs, metrics
+                       |
+          GitHub - AWS EC2 - Docker - Jenkins (optional)
 ```
 
-**Frontend (.env):**
-```
-VITE_GOOGLE_CLIENT_ID=your-google-client-id
-```
+Socket.io streams live deployment logs to the dashboard.
 
-## AI-Based Failure Prediction Setup
-
-The dashboard includes an integrated AI system powered by OpenAI GPT-4 that analyzes CI/CD logs to predict failures.
-
-### Quick Setup (3 steps)
-
-1. **Get OpenAI API Key**
-   - Visit https://platform.openai.com/account/api-keys
-   - Create new API key
-
-2. **Add to backend/.env**
-   ```env
-   OPENAI_API_KEY=sk-proj-your-actual-key-here
-   ```
-
-3. **Start servers and use!**
-   - Go to dashboard
-   - Scroll to "Log Analysis for Failure Prediction"
-   - Paste CI/CD logs
-   - Get AI-powered predictions
-
-### Features
-
-- Analyzes CI/CD logs in real-time
-- Predicts failure probability (0-100%)
-- Classifies severity (Low/Medium/High/Critical)
-- Provides root cause analysis
-- Suggests actionable fixes
-- Falls back to heuristic analysis if AI unavailable
-- Stores all analyses for history
-
-### Documentation
-
-- **Quick Start**: See `AI_SETUP.md`
-- **Full Guide**: See `AI_PREDICTION_GUIDE.md`
-- **API Reference**: See `API_REFERENCE.md`
-
-### Cost
-
-- ~$0.02-0.05 per analysis (with GPT-4)
-- No API key needed for basic heuristic analysis
-- Recommended budget: $100-200/month for active use
-
-## Local Development
-
-1. Install dependencies:
-
-```bash
-npm install
-```
-
-2. Create environment files:
-
-- Copy `backend/.env.example` to `backend/.env` and fill in values
-- Copy `frontend/.env.example` to `frontend/.env` and fill in values
-
-3. Start MongoDB locally or with Docker, then run these in separate terminals:
-
-```bash
-npm run dev:backend
-npm run dev:frontend
-```
-
-Frontend runs on `http://localhost:5173` and backend runs on `http://localhost:5000`.
-
-## Docker
+## Quick start (Docker)
 
 ```bash
 docker compose up --build
 ```
 
-Then open `http://localhost:8080`.
+Then open http://localhost:5000
 
-## API Endpoints
+## Local development
 
-### Authentication
-- `POST /api/auth/signup` - Register new user
-- `POST /api/auth/login` - Login with email/password
-- `POST /api/auth/google` - Login/signup with Google
-- `GET /api/auth/me` - Get current user (requires authentication)
+Backend:
 
-### Protected Routes (require JWT token)
-- `GET /api/pipeline-status`
-- `GET /api/metrics`
-- `GET /api/logs`
-- `GET /api/dashboard`
-- `POST /api/deploy`
-- `POST /api/restart`
-- `POST /api/rollback`
-- `POST /api/analyze-logs` - Analyze CI/CD logs for failure prediction
-- `GET /api/analyze-logs/history` - Get user's analysis history
-- `GET /api/analyze-logs/:id` - Get specific analysis by ID
+```bash
+cd backend
+cp .env.example .env   # fill in your values
+npm install
+npm run dev            # http://localhost:5000
+```
+
+Frontend (new terminal):
+
+```bash
+cd frontend
+cp .env.example .env
+npm install
+npm run dev            # http://localhost:5173
+```
+
+MongoDB must be running locally, or set `MONGO_URI` in `backend/.env` to a MongoDB Atlas connection string.
+
+## Features
+
+- Email/password and Google OAuth authentication
+- Connect GitHub, list repositories
+- One-click deploy to EC2 using Docker, with live logs
+- Deployment history, restart and rollback
+- Infrastructure metrics, alerts and health checks
+- Optional Jenkins pipeline integration
+- AI-assisted deployment failure analysis
+
+## Project structure
+
+- `frontend/` - React + Vite + Tailwind dashboard
+- `backend/` - Node.js + Express API, Socket.io, AWS/GitHub/Docker services
+- `docker-compose.yml` - MongoDB + backend (serves built frontend)
+- `docs/archive/` - historical implementation notes
+
+## Security
+
+Never commit real keys or tokens. Keep secrets in `.env` files (gitignored) and rotate any token that has been shared.

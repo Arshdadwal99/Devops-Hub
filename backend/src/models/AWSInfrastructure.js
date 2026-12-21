@@ -194,7 +194,6 @@ const awsInfrastructureSchema = new mongoose.Schema(
 // Indexes
 awsInfrastructureSchema.index({ userId: 1, region: 1 });
 awsInfrastructureSchema.index({ userId: 1, deploymentStatus: 1 });
-awsInfrastructureSchema.index({ instanceId: 1 });
 awsInfrastructureSchema.index({ createdAt: -1 });
 
 // Methods

@@ -144,7 +144,6 @@ const buildHistorySchema = new mongoose.Schema(
     createdAt: {
       type: Date,
       default: Date.now,
-      index: true,
     },
     updatedAt: {
       type: Date,
@@ -160,7 +159,6 @@ buildHistorySchema.index({ userId: 1, status: 1, createdAt: -1 });
 buildHistorySchema.index({ userId: 1, "sourceCode.branch": 1, createdAt: -1 });
 buildHistorySchema.index({ buildNumber: 1 });
 buildHistorySchema.index({ jobName: 1, buildNumber: -1 });
-buildHistorySchema.index({ createdAt: -1 });
 buildHistorySchema.index({ "sourceCode.commit": 1 });
 
 // TTL index to auto-delete old builds after 90 days

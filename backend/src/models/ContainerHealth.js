@@ -106,7 +106,6 @@ const containerHealthSchema = new mongoose.Schema(
     createdAt: {
       type: Date,
       default: Date.now,
-      index: true,
     },
     updatedAt: {
       type: Date,
@@ -120,7 +119,6 @@ const containerHealthSchema = new mongoose.Schema(
 containerHealthSchema.index({ containerId: 1, createdAt: -1 });
 containerHealthSchema.index({ status: 1, updatedAt: -1 });
 containerHealthSchema.index({ health: 1, updatedAt: -1 });
-containerHealthSchema.index({ createdAt: -1 });
 
 // TTL index to automatically delete old records after 30 days
 containerHealthSchema.index({ createdAt: 1 }, { expireAfterSeconds: 2592000 });
