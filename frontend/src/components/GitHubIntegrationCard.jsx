@@ -106,7 +106,7 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl">
+      <div className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl">
         <div className="flex items-center justify-center">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-700 border-t-aurora" />
         </div>
@@ -117,12 +117,12 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
   const isConnected = status?.githubConnected;
 
   return (
-    <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl">
+    <div className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl">
       <div className="flex items-start justify-between">
         <div className="flex items-start gap-4">
           <div className="mt-1 text-3xl">🐙</div>
           <div>
-            <h3 className="text-lg font-semibold text-slate-100">GitHub Integration</h3>
+            <h3 className="text-lg font-semibold text-slate-900">GitHub Integration</h3>
             <p className="mt-1 text-sm text-slate-400">
               {isConnected
                 ? `Connected as @${status.githubUsername}`
@@ -132,11 +132,11 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
         </div>
         <div className="text-right">
           {isConnected ? (
-            <div className="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-200 border border-emerald-300/20">
+            <div className="inline-block rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-700 border border-emerald-300/20">
               ✓ Connected
             </div>
           ) : (
-            <div className="inline-block rounded-full bg-slate-500/20 px-3 py-1 text-xs font-semibold text-slate-200 border border-slate-300/20">
+            <div className="inline-block rounded-full bg-slate-500/20 px-3 py-1 text-xs font-semibold text-slate-800 border border-slate-300/20">
               Not Connected
             </div>
           )}
@@ -157,13 +157,13 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
       )}
 
       {error && (
-        <div className="mt-4 rounded-lg bg-red-500/20 border border-red-300/20 p-3 text-sm text-red-200">
+        <div className="mt-4 rounded-lg bg-red-500/20 border border-red-300/20 p-3 text-sm text-red-600">
           {error}
         </div>
       )}
 
       {message && (
-        <div className="mt-4 rounded-lg bg-emerald-500/20 border border-emerald-300/20 p-3 text-sm text-emerald-200">
+        <div className="mt-4 rounded-lg bg-emerald-500/20 border border-emerald-300/20 p-3 text-sm text-emerald-700">
           {message}
         </div>
       )}
@@ -173,7 +173,7 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
           <button
             onClick={handleConnect}
             disabled={connecting}
-            className="flex-1 rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed border border-slate-600/50"
+            className="flex-1 rounded-lg bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed border border-slate-600/50"
           >
             {connecting ? (
               <span className="flex items-center justify-center gap-2">
@@ -189,7 +189,7 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
             <button
               onClick={handleDisconnect}
               disabled={disconnecting}
-              className="flex-1 rounded-lg bg-red-500/20 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed border border-red-300/20"
+              className="flex-1 rounded-lg bg-red-500/20 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-500/30 disabled:opacity-50 disabled:cursor-not-allowed border border-red-300/20"
             >
               {disconnecting ? (
                 <span className="flex items-center justify-center gap-2">
@@ -202,7 +202,7 @@ export default function GitHubIntegrationCard({ refreshTrigger = 0 }) {
             </button>
             <button
               onClick={() => navigate("/github/repositories")}
-              className="flex-1 rounded-lg bg-slate-700 px-4 py-2 text-center text-sm font-semibold text-slate-100 transition hover:bg-slate-600 border border-slate-500/50"
+              className="flex-1 rounded-lg bg-slate-700 px-4 py-2 text-center text-sm font-semibold text-slate-900 transition hover:bg-slate-600 border border-slate-500/50"
             >
               📚 Browse Repos →
             </button>

@@ -138,18 +138,18 @@ export default function JenkinsConnection() {
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <button
         onClick={() => navigate(returnTo ? nextPath : "/integrations")}
-        className="mb-5 text-sm text-slate-400 transition hover:text-slate-200"
+        className="mb-5 text-sm text-slate-400 transition hover:text-slate-800"
       >
         Back
       </button>
 
-      <section className="rounded-lg border border-white/10 bg-slate-950 p-6">
-        <div className="flex flex-col gap-4 border-b border-white/10 pb-5 md:flex-row md:items-start md:justify-between">
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 md:flex-row md:items-start md:justify-between">
           <div>
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Pipeline Orchestrator
             </div>
-            <h1 className="mt-1 text-2xl font-bold text-slate-100">Connect Jenkins</h1>
+            <h1 className="mt-1 text-2xl font-bold text-slate-900">Connect Jenkins</h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-400">
               Validate Jenkins reachability, authentication, jobs, and agents before generating deployment pipelines.
               API tokens are encrypted before storage and never returned by the API.
@@ -161,15 +161,15 @@ export default function JenkinsConnection() {
         {notice && (
           <div className={`mt-5 rounded-lg border px-4 py-3 text-sm ${
             notice.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-              : "border-red-500/30 bg-red-500/10 text-red-200"
+              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
+              : "border-red-500/30 bg-red-500/10 text-red-600"
           }`}>
             {notice.message}
           </div>
         )}
 
         {loading ? (
-          <div className="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-5 text-sm text-slate-300">
+          <div className="mt-6 rounded-lg border border-slate-800 bg-white p-5 text-sm text-slate-300">
             Loading Jenkins status...
           </div>
         ) : (
@@ -181,9 +181,9 @@ export default function JenkinsConnection() {
             </div>
 
             <section className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-              <div className="rounded-lg border border-slate-800 bg-slate-900 p-5">
+              <div className="rounded-lg border border-slate-800 bg-white p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-sm font-semibold text-slate-100">Validation</h2>
+                  <h2 className="text-sm font-semibold text-slate-900">Validation</h2>
                   {connected && (
                     <button
                       type="button"
@@ -201,23 +201,23 @@ export default function JenkinsConnection() {
                   ))}
                 </div>
                 {status.validationErrors?.length > 0 && (
-                  <div className="mt-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-200">
+                  <div className="mt-4 rounded-lg border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600">
                     {status.validationErrors.join(" | ")}
                   </div>
                 )}
               </div>
 
-              <div className="rounded-lg border border-slate-800 bg-slate-900 p-5">
-                <h2 className="text-sm font-semibold text-slate-100">Available Agents/Nodes</h2>
+              <div className="rounded-lg border border-slate-800 bg-white p-5">
+                <h2 className="text-sm font-semibold text-slate-900">Available Agents/Nodes</h2>
                 <div className="mt-4 space-y-2">
                   {(status.nodes?.length ? status.nodes : [{ displayName: "No nodes available", offline: true, executors: 0 }]).map((node) => (
-                    <div key={node.displayName} className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
+                    <div key={node.displayName} className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-white px-3 py-2">
                       <div>
-                        <div className="text-sm font-semibold text-slate-100">{node.displayName}</div>
+                        <div className="text-sm font-semibold text-slate-900">{node.displayName}</div>
                         <div className="text-xs text-slate-500">{node.executors || 0} executors</div>
                       </div>
                       <span className={`rounded px-2 py-1 text-xs font-semibold ${
-                        node.offline ? "bg-red-500/10 text-red-200" : "bg-emerald-500/10 text-emerald-200"
+                        node.offline ? "bg-red-500/10 text-red-600" : "bg-emerald-500/10 text-emerald-700"
                       }`}>
                         {node.offline ? "Offline" : "Online"}
                       </span>
@@ -227,12 +227,12 @@ export default function JenkinsConnection() {
               </div>
             </section>
 
-            <section className="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-5">
-              <h2 className="text-sm font-semibold text-slate-100">Existing Jobs</h2>
+            <section className="mt-6 rounded-lg border border-slate-800 bg-white p-5">
+              <h2 className="text-sm font-semibold text-slate-900">Existing Jobs</h2>
               <div className="mt-4 grid gap-3 md:grid-cols-2">
                 {(status.jobs?.length ? status.jobs : [{ name: "No jobs visible", color: "disabled" }]).map((job) => (
-                  <div key={job.name} className="rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
-                    <div className="truncate text-sm font-semibold text-slate-100">{job.name}</div>
+                  <div key={job.name} className="rounded-lg border border-slate-800 bg-white px-3 py-2">
+                    <div className="truncate text-sm font-semibold text-slate-900">{job.name}</div>
                     <div className="mt-1 text-xs text-slate-500">{job.color || "unknown"}</div>
                   </div>
                 ))}
@@ -258,7 +258,7 @@ export default function JenkinsConnection() {
                         setEditing(true);
                         setApiToken("");
                       }}
-                      className="rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-800"
+                      className="rounded-lg border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
                     >
                       Update Connection
                     </button>
@@ -266,7 +266,7 @@ export default function JenkinsConnection() {
                       type="button"
                       onClick={handleDisconnect}
                       disabled={disconnecting}
-                      className="rounded-lg border border-red-500/50 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="rounded-lg border border-red-500/50 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-600 transition hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {disconnecting ? "Disconnecting..." : "Disconnect"}
                     </button>
@@ -276,10 +276,10 @@ export default function JenkinsConnection() {
             )}
 
             {showForm && (
-              <form onSubmit={handleConnect} className="mt-6 rounded-lg border border-slate-800 bg-slate-900 p-5">
+              <form onSubmit={handleConnect} className="mt-6 rounded-lg border border-slate-800 bg-white p-5">
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-lg font-semibold text-slate-100">
+                    <h2 className="text-lg font-semibold text-slate-900">
                       {connected ? "Update Jenkins Connection" : "Jenkins Credentials"}
                     </h2>
                     <p className="mt-1 text-sm text-slate-400">
@@ -290,7 +290,7 @@ export default function JenkinsConnection() {
                     <button
                       type="button"
                       onClick={() => setEditing(false)}
-                      className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-800"
+                      className="rounded-lg border border-slate-700 px-3 py-2 text-sm font-semibold text-slate-300 transition hover:bg-slate-50"
                     >
                       Cancel
                     </button>
@@ -303,7 +303,7 @@ export default function JenkinsConnection() {
                     <input
                       value={url}
                       onChange={(event) => setUrl(event.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+                      className="w-full rounded-lg border border-slate-700 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500"
                       placeholder="http://jenkins.example.com:8080"
                     />
                   </label>
@@ -312,7 +312,7 @@ export default function JenkinsConnection() {
                     <input
                       value={username}
                       onChange={(event) => setUsername(event.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+                      className="w-full rounded-lg border border-slate-700 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500"
                       placeholder="admin"
                       autoComplete="username"
                     />
@@ -322,7 +322,7 @@ export default function JenkinsConnection() {
                     <input
                       value={apiToken}
                       onChange={(event) => setApiToken(event.target.value)}
-                      className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 outline-none focus:border-emerald-500"
+                      className="w-full rounded-lg border border-slate-700 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-emerald-500"
                       placeholder="Jenkins API token"
                       type="password"
                       autoComplete="new-password"
@@ -334,7 +334,7 @@ export default function JenkinsConnection() {
                   <button
                     type="submit"
                     disabled={!url.trim() || !username.trim() || !apiToken.trim() || saving}
-                    className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {saving ? "Validating..." : "Validate and Save"}
                   </button>
@@ -342,7 +342,7 @@ export default function JenkinsConnection() {
                     <button
                       type="button"
                       onClick={() => navigate(nextPath)}
-                      className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-slate-800"
+                      className="rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
                     >
                       Continue Setup
                     </button>
@@ -373,10 +373,10 @@ function StatusPill({ connected, validated }) {
   return (
     <div className={`rounded-lg border px-4 py-3 text-sm ${
       validated
-        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700"
         : connected
-        ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
-        : "border-slate-700 bg-slate-900 text-slate-300"
+        ? "border-amber-500/30 bg-amber-500/10 text-amber-700"
+        : "border-slate-700 bg-white text-slate-300"
     }`}>
       <div className="text-xs uppercase tracking-wide opacity-80">Jenkins</div>
       <div className="mt-1 font-semibold">{validated ? "Validated" : connected ? "Connected" : "Not Connected"}</div>
@@ -387,7 +387,7 @@ function StatusPill({ connected, validated }) {
 function InfoCard({ label, value, tone }) {
   const styles = tone === "success"
     ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-100"
-    : "border-slate-800 bg-slate-900 text-slate-300";
+    : "border-slate-800 bg-white text-slate-300";
 
   return (
     <div className={`rounded-lg border p-4 ${styles}`}>
@@ -399,10 +399,10 @@ function InfoCard({ label, value, tone }) {
 
 function CheckRow({ label, ok }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-950 px-3 py-2">
-      <span className="text-sm text-slate-200">{label}</span>
+    <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-800 bg-white px-3 py-2">
+      <span className="text-sm text-slate-800">{label}</span>
       <span className={`rounded px-2 py-1 text-xs font-semibold ${
-        ok ? "bg-emerald-500/10 text-emerald-200" : "bg-slate-800 text-slate-400"
+        ok ? "bg-emerald-500/10 text-emerald-700" : "bg-slate-50 text-slate-400"
       }`}>
         {ok ? "Passed" : "Pending"}
       </span>

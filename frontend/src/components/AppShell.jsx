@@ -106,16 +106,16 @@ export default function AppShell() {
 
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[17rem_1fr]">
-      <aside className="sticky top-0 z-30 border-b border-white/10 bg-slate-950/90 px-4 py-4 backdrop-blur-xl lg:h-screen lg:border-b-0 lg:border-r lg:px-5">
+      <aside className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 px-4 py-4 backdrop-blur-xl lg:h-screen lg:border-b-0 lg:border-r lg:px-5">
         <div className="flex items-center justify-between gap-3 lg:block">
           <button type="button" onClick={() => navigate("/")} className="text-left">
-            <p className="font-display text-xl font-bold text-slate-100">DevOps Hub</p>
-            <p className="mt-1 text-xs uppercase tracking-[0.25em] text-aurora">Control Center</p>
+            <p className="font-display text-xl font-bold text-slate-900">DevOps Hub</p>
+            <p className="mt-1 text-xs uppercase tracking-[0.25em] text-[#0b76e1]">Control Center</p>
           </button>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-lg border border-red-300/20 px-3 py-2 text-xs font-semibold text-red-200 transition hover:bg-red-500/10 lg:hidden"
+            className="rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-white hover:text-white lg:hidden"
           >
             Logout
           </button>
@@ -130,8 +130,8 @@ export default function AppShell() {
               className={({ isActive }) =>
                 `flex min-w-max items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition lg:min-w-0 ${
                   isActiveItem(item, pathname, isActive)
-                    ? "border border-aurora/30 bg-aurora/10 text-aurora shadow-[0_0_24px_rgba(89,246,210,0.08)]"
-                    : "border border-transparent text-slate-400 hover:border-white/10 hover:bg-white/5 hover:text-slate-100"
+                    ? "bg-[#e8f2fd] text-[#0b76e1]"
+                    : "border border-transparent text-slate-400 hover:border-slate-200 hover:bg-white/5 hover:text-slate-900"
                 }`
               }
             >
@@ -141,13 +141,13 @@ export default function AppShell() {
           ))}
         </nav>
 
-        <div className="mt-8 hidden rounded-lg border border-white/10 bg-white/5 p-4 lg:block">
-          <p className="text-sm font-semibold text-slate-100">{user?.name || "Operator"}</p>
+        <div className="mt-8 hidden rounded-lg border border-slate-200 bg-white/5 p-4 lg:block">
+          <p className="text-sm font-semibold text-slate-900">{user?.name || "Operator"}</p>
           <p className="mt-1 break-all text-xs text-slate-400">{user?.email || "Authenticated session"}</p>
           <button
             type="button"
             onClick={handleLogout}
-            className="mt-4 w-full rounded-lg border border-red-300/20 px-3 py-2 text-xs font-semibold text-red-200 transition hover:bg-red-500/10"
+            className="mt-4 w-full rounded-full border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-white hover:text-white"
           >
             Logout
           </button>

@@ -16,9 +16,9 @@ function formatDate(value) {
 
 function DetailItem({ label, value }) {
   return (
-    <div className="rounded-lg border border-white/10 bg-slate-950/45 p-4">
+    <div className="rounded-lg border border-slate-200 bg-white/45 p-4">
       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">{label}</p>
-      <p className="mt-2 break-all font-mono text-sm text-slate-100">{value || "None"}</p>
+      <p className="mt-2 break-all font-mono text-sm text-slate-900">{value || "None"}</p>
     </div>
   );
 }
@@ -96,34 +96,34 @@ export default function AWSInstanceDetails() {
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
       <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <button type="button" onClick={() => navigate("/aws/infrastructure")} className="mb-4 text-sm font-semibold text-slate-400 transition hover:text-slate-100">
+          <button type="button" onClick={() => navigate("/aws/infrastructure")} className="mb-4 text-sm font-semibold text-slate-400 transition hover:text-slate-900">
             Back to AWS Infrastructure
           </button>
           <p className="text-sm uppercase tracking-[0.3em] text-aurora">EC2 Details</p>
-          <h1 className="mt-2 font-display text-4xl font-bold text-slate-100">
+          <h1 className="mt-2 font-display text-4xl font-bold text-slate-900">
             {instance?.instanceName || instanceId}
           </h1>
         </div>
         <div className="flex flex-wrap gap-3">
-          <button type="button" onClick={() => loadInstance({ showLoading: false })} className="rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">
+          <button type="button" onClick={() => loadInstance({ showLoading: false })} className="rounded-lg border border-slate-200 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-white/10">
             {refreshing ? "Refreshing..." : "Refresh"}
           </button>
           {instance?.awsConsoleUrl && (
-            <a href={instance.awsConsoleUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10">
+            <a href={instance.awsConsoleUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-200 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-white/10">
               Open AWS Console
             </a>
           )}
         </div>
       </div>
 
-      {error && <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-200">{error}</div>}
-      {notice && <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-200">{notice}</div>}
+      {error && <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-600">{error}</div>}
+      {notice && <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-700">{notice}</div>}
 
       {loading ? (
         <section className="glass-panel rounded-[28px] p-10 text-center text-slate-400">Loading instance details...</section>
       ) : !instance ? (
         <section className="glass-panel rounded-[28px] p-10 text-center">
-          <h2 className="text-xl font-semibold text-slate-100">Instance not found</h2>
+          <h2 className="text-xl font-semibold text-slate-900">Instance not found</h2>
           <Link to="/aws/infrastructure" className="mt-4 inline-flex rounded-lg border border-aurora/40 px-4 py-2 text-sm font-semibold text-aurora">
             View Infrastructure
           </Link>
@@ -134,13 +134,13 @@ export default function AWSInstanceDetails() {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="text-sm text-slate-400">Current status</p>
-                <p className="mt-1 font-display text-3xl font-bold capitalize text-slate-100">{instance.state || "unknown"}</p>
+                <p className="mt-1 font-display text-3xl font-bold capitalize text-slate-900">{instance.state || "unknown"}</p>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button disabled={!canStart(instance.state) || actionId === "start"} onClick={() => runAction("start", startAWSInstance)} className="rounded border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-40">Start</button>
-                <button disabled={!canStop(instance.state) || actionId === "stop"} onClick={() => runAction("stop", stopAWSInstance)} className="rounded border border-amber-500/40 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/10 disabled:cursor-not-allowed disabled:opacity-40">Stop</button>
+                <button disabled={!canStart(instance.state) || actionId === "start"} onClick={() => runAction("start", startAWSInstance)} className="rounded border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-40">Start</button>
+                <button disabled={!canStop(instance.state) || actionId === "stop"} onClick={() => runAction("stop", stopAWSInstance)} className="rounded border border-amber-500/40 px-3 py-1.5 text-xs font-semibold text-amber-700 transition hover:bg-amber-500/10 disabled:cursor-not-allowed disabled:opacity-40">Stop</button>
                 <button disabled={!canRestart(instance.state) || actionId === "restart"} onClick={() => runAction("restart", restartAWSInstance)} className="rounded border border-signal/40 px-3 py-1.5 text-xs font-semibold text-signal transition hover:bg-signal/10 disabled:cursor-not-allowed disabled:opacity-40">Restart</button>
-                <button disabled={!canTerminate(instance.state) || actionId === "terminate"} onClick={() => runAction("terminate", terminateAWSInstance)} className="rounded border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-200 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40">Terminate</button>
+                <button disabled={!canTerminate(instance.state) || actionId === "terminate"} onClick={() => runAction("terminate", terminateAWSInstance)} className="rounded border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40">Terminate</button>
               </div>
             </div>
           </section>

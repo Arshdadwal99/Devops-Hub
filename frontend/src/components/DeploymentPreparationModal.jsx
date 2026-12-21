@@ -27,7 +27,7 @@ export default function DeploymentPreparationModal({
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               CI/CD Setup
             </div>
-            <h2 className="mt-1 text-xl font-semibold text-slate-100">
+            <h2 className="mt-1 text-xl font-semibold text-slate-900">
               Preparing Repository
             </h2>
             <p className="mt-1 text-sm text-slate-400">
@@ -42,8 +42,8 @@ export default function DeploymentPreparationModal({
                 <div key={step.key} className="flex items-center gap-3">
                   <StepIndicator state={stepState} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold text-slate-100">{step.label}</div>
-                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-800">
+                    <div className="text-sm font-semibold text-slate-900">{step.label}</div>
+                    <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-50">
                       <div
                         className={`h-full rounded-full transition-all duration-300 ${
                           stepState === "failed" ? "bg-red-500" : "bg-emerald-500"
@@ -57,13 +57,13 @@ export default function DeploymentPreparationModal({
             })}
 
             {deployment?.deploymentId && (
-              <div className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-400">
-                Deployment ID: <span className="font-mono text-slate-200">{deployment.deploymentId}</span>
+              <div className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-400">
+                Deployment ID: <span className="font-mono text-slate-800">{deployment.deploymentId}</span>
               </div>
             )}
 
             {status === "ready" && (
-              <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-3 text-sm text-emerald-200">
+              <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-3 text-sm text-emerald-700">
                 <div className="font-semibold">Repository Connected</div>
                 <div className="mt-1 text-xs text-emerald-100/80">
                   DevOps Hub will continue with credentials, pipeline generation, and auto deploy automatically.
@@ -72,7 +72,7 @@ export default function DeploymentPreparationModal({
             )}
 
             {error && (
-              <div className="rounded-lg border border-red-800 bg-red-950/50 px-3 py-2 text-sm text-red-200">
+              <div className="rounded-lg border border-red-800 bg-red-950/50 px-3 py-2 text-sm text-red-600">
                 {error}
               </div>
             )}
@@ -90,7 +90,7 @@ export default function DeploymentPreparationModal({
             <button
               onClick={onClose}
               disabled={status === "preparing"}
-              className="rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "preparing" ? "Preparing..." : "Close"}
             </button>
@@ -126,7 +126,7 @@ function StepIndicator({ state }) {
     );
   }
 
-  return <div className="h-8 w-8 shrink-0 rounded-full border border-slate-700 bg-slate-900" />;
+  return <div className="h-8 w-8 shrink-0 rounded-full border border-slate-700 bg-white" />;
 }
 
 function getActiveIndex(status) {

@@ -44,7 +44,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
     <div>
       <div className="mb-5">
         <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Automatic Pipeline</p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-slate-100">GitHub Actions Auto Deploy</h2>
+        <h2 className="mt-2 font-display text-2xl font-bold text-slate-900">GitHub Actions Auto Deploy</h2>
       </div>
 
       <form onSubmit={handleSubmit} className="grid gap-4 lg:grid-cols-2">
@@ -56,7 +56,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
             value={form.repoUrl}
             onChange={(event) => updateField("repoUrl", event.target.value)}
             placeholder="https://github.com/owner/repo.git"
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-aurora"
+            className="w-full rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-aurora"
           />
         </label>
 
@@ -66,7 +66,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
             type="text"
             value={form.branch}
             onChange={(event) => updateField("branch", event.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-aurora"
+            className="w-full rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-aurora"
           />
         </label>
 
@@ -77,7 +77,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
             value={form.containerName}
             onChange={(event) => updateField("containerName", event.target.value)}
             placeholder="defaults to repository name"
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-aurora"
+            className="w-full rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-aurora"
           />
         </label>
 
@@ -88,7 +88,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
             value={form.dockerfilePath}
             onChange={(event) => updateField("dockerfilePath", event.target.value)}
             placeholder="Dockerfile or docker-compose.yml"
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-aurora"
+            className="w-full rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-aurora"
           />
         </label>
 
@@ -99,7 +99,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
             value={form.ports}
             onChange={(event) => updateField("ports", event.target.value)}
             placeholder="3000:3000"
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-aurora"
+            className="w-full rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-aurora"
           />
         </label>
 
@@ -108,7 +108,7 @@ export default function GitHubAutoDeploy({ onDeployed }) {
           <select
             value={form.environment}
             onChange={(event) => updateField("environment", event.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 text-sm text-slate-100 outline-none transition focus:border-aurora"
+            className="w-full rounded-2xl border border-slate-200 bg-white/60 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-aurora"
           >
             <option value="development">Development</option>
             <option value="staging">Staging</option>

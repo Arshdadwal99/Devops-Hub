@@ -5,16 +5,13 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  @apply min-h-screen bg-shell bg-grid bg-[size:42px_42px] text-slate-100 font-body;
-  background-image:
-    radial-gradient(circle at top left, rgba(89, 246, 210, 0.12), transparent 26%),
-    radial-gradient(circle at top right, rgba(156, 125, 255, 0.12), transparent 30%),
-    linear-gradient(rgba(103, 164, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(103, 164, 255, 0.08) 1px, transparent 1px);
+  @apply min-h-screen text-slate-900 font-body;
+  background-color:#f7f9fc;
+  background-image:radial-gradient(900px 420px at 85% -10%,rgba(11,118,225,.07),transparent);
 }
 
 #root {
@@ -22,5 +19,34 @@ body {
 }
 
 .glass-panel {
-  @apply border border-white/10 bg-white/5 backdrop-blur-xl shadow-panel;
+  @apply border border-slate-200 bg-white shadow-sm;
 }
+
+/* === DevOps Hub light design (vavensoft-inspired, 2026-12-21) === */
+:root{--dh-bg:#f7f9fc;--dh-ink:#0b1220;--dh-blue:#0b76e1;--dh-soft:#e8f2fd;--dh-grey:#64748b}
+@keyframes dh-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dh-fill{from{width:0}to{width:100%}}
+main>*,section>*{animation:dh-rise .55s ease-out both}
+.glass-panel{border-radius:16px!important;transition:border-color .2s ease,box-shadow .2s ease}
+.glass-panel:hover{border-color:#c7dcf5!important;box-shadow:0 10px 30px rgba(11,18,32,.06)}
+button,a{transition:color .18s ease,background-color .18s ease,border-color .18s ease}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:99px}
+::selection{background:#bfdbfe}
+/* light-theme corrections for legacy dark utility classes */
+.text-slate-100,.text-slate-200{color:#0b1220!important}
+.text-slate-300,.text-slate-400{color:#64748b!important}
+.bg-slate-950\/90,.bg-slate-950,.bg-slate-900{background-color:#fff!important}
+.border-white\/10{border-color:#e2e8f0!important}
+.bg-white\/5{background-color:#f8fafc!important}
+.text-aurora{color:#0b76e1!important}
+input,select,textarea{background:#fff!important;color:#0b1220!important;border-color:#d7dee8!important}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(11,118,225,.35);border-color:#0b76e1!important}
+
+/* === Full light polish: buttons, cards, tables, status === */
+button[class*="bg-aurora"],button[class*="bg-signal"],a[class*="bg-aurora"]{background:#0b1220!important;color:#fff!important;border-radius:99px!important}
+button[class*="bg-aurora"]:hover,button[class*="bg-signal"]:hover{background:#0b76e1!important}
+.rounded-lg,.rounded-xl{border-radius:14px}
+table{width:100%;border-collapse:collapse}th{color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px 12px;border-bottom:1px solid #e2e8f0}
+td{padding:12px;border-bottom:1px solid #eef2f7;color:#0b1220}
+tr{transition:background-color .15s ease}tr:hover{background:#f8fafc}
+h1,h2,h3{letter-spacing:-.02em}

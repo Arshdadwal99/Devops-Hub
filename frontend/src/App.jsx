@@ -27,7 +27,7 @@ function SettingsPage() {
     <main className="mx-auto min-h-screen max-w-4xl px-4 py-6 sm:px-6 lg:px-8">
       <section className="glass-panel rounded-[28px] p-6">
         <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Workspace</p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-slate-100">Settings</h1>
+        <h1 className="mt-2 font-display text-3xl font-bold text-slate-900">Settings</h1>
         <p className="mt-3 text-slate-400">
           Account and integration preferences are managed from their respective connection screens.
         </p>

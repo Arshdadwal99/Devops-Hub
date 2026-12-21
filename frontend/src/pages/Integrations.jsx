@@ -67,11 +67,11 @@ export default function Integrations() {
         <div>
           <button
             onClick={() => navigate("/")}
-            className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200"
+            className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800"
           >
             ← Back to Dashboard
           </button>
-          <h1 className="text-3xl font-bold text-slate-100">Integrations</h1>
+          <h1 className="text-3xl font-bold text-slate-900">Integrations</h1>
           <p className="mt-2 text-slate-400">
             Manage third-party service connections and integrations
           </p>
@@ -94,21 +94,21 @@ export default function Integrations() {
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-1">
         {/* GitHub Integration */}
         <div>
-          <h2 className="mb-4 text-lg font-semibold text-slate-200">Source Control</h2>
+          <h2 className="mb-4 text-lg font-semibold text-slate-800">Source Control</h2>
           <GitHubIntegrationCard refreshTrigger={refreshTrigger} />
         </div>
 
         <div>
-          <h2 className="mb-4 text-lg font-semibold text-slate-200">Container Registry</h2>
-          <div className="rounded-lg border border-white/10 bg-slate-900/60 p-6">
+          <h2 className="mb-4 text-lg font-semibold text-slate-800">Container Registry</h2>
+          <div className="rounded-lg border border-slate-200 bg-white/60 p-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <h3 className="text-lg font-semibold text-slate-100">Docker Hub</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">Docker Hub</h3>
                   <span className={`rounded px-2 py-1 text-xs font-semibold ${
                     dockerHubStatus?.connected
-                      ? "bg-emerald-500/10 text-emerald-200"
-                      : "bg-slate-800 text-slate-400"
+                      ? "bg-emerald-500/10 text-emerald-700"
+                      : "bg-slate-50 text-slate-400"
                   }`}>
                     {dockerHubStatus?.connected ? "Connected" : "Not connected"}
                   </span>
@@ -121,7 +121,7 @@ export default function Integrations() {
               </div>
               <button
                 onClick={() => navigate("/registry/dockerhub")}
-                className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
               >
                 {dockerHubStatus?.connected ? "Manage" : "Connect"}
               </button>
@@ -132,16 +132,16 @@ export default function Integrations() {
 
 
         <div>
-          <h2 className="mb-4 text-lg font-semibold text-slate-200">Cloud Infrastructure</h2>
-          <div className="rounded-lg border border-white/10 bg-slate-900/60 p-6">
+          <h2 className="mb-4 text-lg font-semibold text-slate-800">Cloud Infrastructure</h2>
+          <div className="rounded-lg border border-slate-200 bg-white/60 p-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <h3 className="text-lg font-semibold text-slate-100">AWS</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">AWS</h3>
                   <span className={`rounded px-2 py-1 text-xs font-semibold ${
                     awsConnections?.length > 0
-                      ? "bg-emerald-500/10 text-emerald-200"
-                      : "bg-slate-800 text-slate-400"
+                      ? "bg-emerald-500/10 text-emerald-700"
+                      : "bg-slate-50 text-slate-400"
                   }`}>
                     {awsConnections?.length > 0 ? `${awsConnections.length} connection${awsConnections.length !== 1 ? 's' : ''}` : "Not connected"}
                   </span>
@@ -154,7 +154,7 @@ export default function Integrations() {
               </div>
               <button
                 onClick={() => navigate("/aws/connect")}
-                className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
               >
                 {awsConnections?.length > 0 ? "Manage" : "Connect"}
               </button>
@@ -163,18 +163,18 @@ export default function Integrations() {
         </div>
 
         <div>
-          <h2 className="mb-4 text-lg font-semibold text-slate-200">CI/CD Pipeline</h2>
-          <div className="rounded-lg border border-white/10 bg-slate-900/60 p-6">
+          <h2 className="mb-4 text-lg font-semibold text-slate-800">CI/CD Pipeline</h2>
+          <div className="rounded-lg border border-slate-200 bg-white/60 p-6">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <h3 className="text-lg font-semibold text-slate-100">Jenkins</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">Jenkins</h3>
                   <span className={`rounded px-2 py-1 text-xs font-semibold ${
                     jenkinsReady(jenkinsStatus)
-                      ? "bg-emerald-500/10 text-emerald-200"
+                      ? "bg-emerald-500/10 text-emerald-700"
                       : jenkinsStatus?.connected
-                      ? "bg-amber-500/10 text-amber-200"
-                      : "bg-slate-800 text-slate-400"
+                      ? "bg-amber-500/10 text-amber-700"
+                      : "bg-slate-50 text-slate-400"
                   }`}>
                     {jenkinsReady(jenkinsStatus) ? "Connected ✓" : jenkinsStatus?.connected ? "Needs config" : "Not connected"}
                   </span>
@@ -187,7 +187,7 @@ export default function Integrations() {
               </div>
               <button
                 onClick={() => navigate("/jenkins/connect")}
-                className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
               >
                 {jenkinsStatus?.connected ? "Manage" : "Connect"}
               </button>
@@ -197,7 +197,7 @@ export default function Integrations() {
 
         {/* Future integrations placeholder */}
         <div className="mt-4">
-          <h2 className="mb-4 text-lg font-semibold text-slate-200">Coming Soon</h2>
+          <h2 className="mb-4 text-lg font-semibold text-slate-800">Coming Soon</h2>
           <div className="grid gap-4">
             {[
               { name: "GitLab", description: "Connect to GitLab for source control" },
@@ -205,7 +205,7 @@ export default function Integrations() {
             ].map((integration) => (
               <div
                 key={integration.name}
-                className="rounded-2xl border border-white/10 bg-slate-900/30 p-6 backdrop-blur-xl opacity-60"
+                className="rounded-2xl border border-slate-200 bg-white/30 p-6 backdrop-blur-xl opacity-60"
               >
                 <div className="flex items-center justify-between">
                   <div>
@@ -221,8 +221,8 @@ export default function Integrations() {
       </div>
 
       {/* Info Section */}
-      <div className="mt-12 rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl">
-        <h2 className="text-lg font-semibold text-slate-100">About Integrations</h2>
+      <div className="mt-12 rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl">
+        <h2 className="text-lg font-semibold text-slate-900">About Integrations</h2>
         <div className="mt-4 space-y-3 text-sm text-slate-300">
           <p>
             🔐 <strong>Security First:</strong> Your integrations are securely stored and encrypted. We never share your tokens with third parties.

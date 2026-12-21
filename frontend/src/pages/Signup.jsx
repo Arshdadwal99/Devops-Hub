@@ -116,7 +116,7 @@ export default function Signup() {
         transition={{ duration: 0.5, delay: 0.1 }}
         className="w-full max-w-md"
       >
-        <div className="bg-slate-800/50 backdrop-blur-xl border border-slate-700/50 rounded-2xl p-8 shadow-2xl">
+        <div className="bg-slate-50/50 backdrop-blur-xl border border-slate-700/50 rounded-2xl p-8 shadow-2xl">
           {/* Header */}
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold text-white mb-2">DevOps Hub</h1>
@@ -217,7 +217,7 @@ export default function Signup() {
                   <div className="w-full border-t border-slate-600/30"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-slate-800/50 text-slate-400">Or</span>
+                  <span className="px-2 bg-slate-50/50 text-slate-400">Or</span>
                 </div>
               </div>
 

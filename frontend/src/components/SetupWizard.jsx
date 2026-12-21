@@ -53,12 +53,12 @@ function ErrorState({ title, message, onClose }) {
           <div className="text-xs font-semibold uppercase tracking-wide text-rose-300">
             Setup Error
           </div>
-          <h2 className="mt-2 text-xl font-semibold text-slate-100">{title}</h2>
+          <h2 className="mt-2 text-xl font-semibold text-slate-900">{title}</h2>
           <p className="mt-2 text-sm text-slate-400">{message}</p>
           <button
             type="button"
             onClick={onClose}
-            className="mt-6 rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+            className="mt-6 rounded-lg border border-slate-600 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-700"
           >
             Close
           </button>
@@ -147,7 +147,7 @@ function SetupWizardContent({ isOpen, missingIntegrations = [], onClose, onRetry
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
               Setup Required
             </div>
-            <h2 className="mt-1 text-xl font-semibold text-slate-100">
+            <h2 className="mt-1 text-xl font-semibold text-slate-900">
               Connect Missing Integrations
             </h2>
             <p className="mt-1 text-sm text-slate-400">
@@ -159,14 +159,14 @@ function SetupWizardContent({ isOpen, missingIntegrations = [], onClose, onRetry
             {missingList.map((integration) => (
               <div
                 key={integration.id}
-                className="rounded-xl border border-slate-700 bg-slate-900/50 p-4"
+                className="rounded-xl border border-slate-700 bg-white/50 p-4"
               >
                 <div className="flex items-start gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-sm font-semibold text-slate-100">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-50 text-sm font-semibold text-slate-900">
                     {integration?.icon || DefaultIcon}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-slate-100">{integration.name}</h3>
+                    <h3 className="font-semibold text-slate-900">{integration.name}</h3>
                     <p className="mt-1 text-sm text-slate-400">{integration.description}</p>
                     <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-500">
                       Required for {integration.requiredFor}
@@ -188,14 +188,14 @@ function SetupWizardContent({ isOpen, missingIntegrations = [], onClose, onRetry
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+              className="rounded-lg border border-slate-600 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-700"
             >
               Close
             </button>
             <button
               type="button"
               onClick={handleRetry}
-              className="rounded-lg border border-emerald-400/30 bg-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/30"
+              className="rounded-lg border border-emerald-400/30 bg-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/30"
             >
               Retry Deploy
             </button>

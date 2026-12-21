@@ -132,12 +132,12 @@ export default function DeploymentDashboard() {
       <main className="mx-auto min-h-screen max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
         <button
           onClick={() => navigate("/repositories")}
-          className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200"
+          className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800"
         >
           ← Back to Repositories
         </button>
         <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-12 text-center">
-          <h2 className="text-xl font-semibold text-red-200">Error Loading Deployment</h2>
+          <h2 className="text-xl font-semibold text-red-600">Error Loading Deployment</h2>
           <p className="mt-2 text-red-100">{error || "Deployment not found"}</p>
         </div>
       </main>
@@ -163,8 +163,8 @@ export default function DeploymentDashboard() {
   const imageName = endpoint.imageName || deployment.dockerImage || deployment.currentImageTag;
 
   const healthStatusColors = {
-    healthy: "bg-emerald-500/20 text-emerald-200 border-emerald-500/30",
-    unhealthy: "bg-red-500/20 text-red-200 border-red-500/30",
+    healthy: "bg-emerald-500/20 text-emerald-700 border-emerald-500/30",
+    unhealthy: "bg-red-500/20 text-red-600 border-red-500/30",
     checking: "bg-blue-500/20 text-blue-200 border-blue-500/30",
     unknown: "bg-slate-700/20 text-slate-300 border-slate-700/30",
   };
@@ -174,7 +174,7 @@ export default function DeploymentDashboard() {
       {/* Header */}
       <button
         onClick={() => navigate("/repositories")}
-        className="mb-6 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800"
       >
         ← Back to Repositories
       </button>
@@ -186,12 +186,12 @@ export default function DeploymentDashboard() {
       >
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="text-4xl font-bold text-slate-100">{deployment.repository || "Deployment"}</h1>
+            <h1 className="text-4xl font-bold text-slate-900">{deployment.repository || "Deployment"}</h1>
             <p className="mt-2 text-slate-400">Deployment ID: {deploymentId}</p>
           </div>
           <div className="text-right">
             {isDeployed && (
-              <div className="rounded-lg bg-emerald-500/20 px-4 py-2 text-emerald-200 border border-emerald-500/30 mb-2">
+              <div className="rounded-lg bg-emerald-500/20 px-4 py-2 text-emerald-700 border border-emerald-500/30 mb-2">
                 ✅ Deployment Successful
               </div>
             )}
@@ -224,11 +224,11 @@ export default function DeploymentDashboard() {
                   type="text"
                   value={applicationUrl}
                   readOnly
-                  className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 font-mono text-emerald-400"
+                  className="flex-1 rounded-lg border border-slate-700 bg-white px-4 py-3 font-mono text-emerald-400"
                 />
                 <button
                   onClick={() => copyToClipboard(applicationUrl)}
-                  className="rounded-lg bg-slate-800 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-slate-700"
+                  className="rounded-lg bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-700"
                 >
                   {copied ? "✓ Copied" : "Copy"}
                 </button>
@@ -253,7 +253,7 @@ export default function DeploymentDashboard() {
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15 }}
-          className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
         >
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
             Deployment Status
@@ -262,7 +262,7 @@ export default function DeploymentDashboard() {
             <div className={`h-3 w-3 rounded-full ${
               isDeployed ? "bg-emerald-500" : "bg-yellow-500"
             }`} />
-            <span className="text-lg font-semibold text-slate-100">
+            <span className="text-lg font-semibold text-slate-900">
               {displayStatus}
             </span>
           </div>
@@ -276,7 +276,7 @@ export default function DeploymentDashboard() {
           initial={{ opacity: 0, x: 0 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15 }}
-          className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -286,14 +286,14 @@ export default function DeploymentDashboard() {
               onClick={toggleAutoDeploy}
               className={`rounded px-2 py-1 text-xs font-semibold transition ${
                 autoDeployEnabled
-                  ? "bg-red-500/20 text-red-200 hover:bg-red-500/30"
-                  : "bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30"
+                  ? "bg-red-500/20 text-red-600 hover:bg-red-500/30"
+                  : "bg-emerald-500/20 text-emerald-700 hover:bg-emerald-500/30"
               }`}
             >
               {autoDeployEnabled ? "Disable" : "Enable"}
             </button>
           </div>
-          <span className="inline-block rounded-lg bg-slate-800 px-3 py-1 text-sm font-semibold text-slate-100 mb-2">
+          <span className="inline-block rounded-lg bg-slate-50 px-3 py-1 text-sm font-semibold text-slate-900 mb-2">
             {autoDeployEnabled ? "🚀 Enabled" : "⏸️ Disabled"}
           </span>
           <p className="text-sm text-slate-400">
@@ -308,7 +308,7 @@ export default function DeploymentDashboard() {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ delay: 0.15 }}
-          className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
         >
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-3">
             Deployment Duration
@@ -330,7 +330,7 @@ export default function DeploymentDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+            className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
           >
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">
               EC2 Instance Details
@@ -339,7 +339,7 @@ export default function DeploymentDashboard() {
               {instanceId && (
                 <div>
                   <div className="text-xs text-slate-400">Instance ID</div>
-                  <div className="break-all text-sm font-semibold text-slate-100 font-mono">
+                  <div className="break-all text-sm font-semibold text-slate-900 font-mono">
                     {instanceId}
                   </div>
                 </div>
@@ -355,7 +355,7 @@ export default function DeploymentDashboard() {
               {publicDns && (
                 <div>
                   <div className="text-xs text-slate-400">Public DNS</div>
-                  <div className="break-all text-sm font-semibold text-slate-100 font-mono">
+                  <div className="break-all text-sm font-semibold text-slate-900 font-mono">
                     {publicDns}
                   </div>
                 </div>
@@ -369,7 +369,7 @@ export default function DeploymentDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.25 }}
-          className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
         >
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">
             Docker Container
@@ -378,7 +378,7 @@ export default function DeploymentDashboard() {
             {containerPort && (
               <div>
                 <div className="text-xs text-slate-400">Container Port</div>
-                <div className="text-sm font-semibold text-slate-100">
+                <div className="text-sm font-semibold text-slate-900">
                   {containerPort}
                 </div>
               </div>
@@ -386,14 +386,14 @@ export default function DeploymentDashboard() {
             {imageName && (
               <div>
                 <div className="text-xs text-slate-400">Image Name</div>
-                <div className="break-all text-sm font-semibold text-slate-100 font-mono text-xs">
+                <div className="break-all text-sm font-semibold text-slate-900 font-mono text-xs">
                   {imageName}
                 </div>
               </div>
             )}
             <div>
               <div className="text-xs text-slate-400">Environment</div>
-              <div className="text-sm font-semibold text-slate-100">
+              <div className="text-sm font-semibold text-slate-900">
                 {deployment.environment || "Production"}
               </div>
             </div>
@@ -405,7 +405,7 @@ export default function DeploymentDashboard() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
         >
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">
             Repository
@@ -413,11 +413,11 @@ export default function DeploymentDashboard() {
           <div className="space-y-3">
             <div>
               <div className="text-xs text-slate-400">Repository Name</div>
-              <div className="text-sm font-semibold text-slate-100">{deployment.repository || "—"}</div>
+              <div className="text-sm font-semibold text-slate-900">{deployment.repository || "—"}</div>
             </div>
             <div>
               <div className="text-xs text-slate-400">Branch</div>
-              <div className="text-sm font-semibold text-slate-100">
+              <div className="text-sm font-semibold text-slate-900">
                 {deployment.branch || "main"}
               </div>
             </div>
@@ -440,7 +440,7 @@ export default function DeploymentDashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="rounded-2xl border border-white/10 bg-slate-900/50 p-6 backdrop-blur-xl"
+            className="rounded-2xl border border-slate-200 bg-white/50 p-6 backdrop-blur-xl"
           >
             <div className="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-4">
               Jenkins Job
@@ -449,7 +449,7 @@ export default function DeploymentDashboard() {
               {deployment.jenkinsJob && (
                 <div>
                   <div className="text-xs text-slate-400">Job Name</div>
-                  <div className="text-sm font-semibold text-slate-100">{deployment.jenkinsJob}</div>
+                  <div className="text-sm font-semibold text-slate-900">{deployment.jenkinsJob}</div>
                 </div>
               )}
               {deployment.jenkinsUrl && (
@@ -476,7 +476,7 @@ export default function DeploymentDashboard() {
       >
         <button
           onClick={() => navigate("/repositories")}
-          className="rounded-lg border border-slate-600/50 bg-slate-800 px-6 py-3 font-semibold text-slate-100 transition hover:bg-slate-700"
+          className="rounded-lg border border-slate-600/50 bg-slate-50 px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-700"
         >
           ← Back to Repositories
         </button>
@@ -492,7 +492,7 @@ export default function DeploymentDashboard() {
             </a>
             <button
               onClick={() => copyToClipboard(applicationUrl)}
-              className="rounded-lg border border-slate-600/50 bg-slate-800 px-6 py-3 font-semibold text-slate-100 transition hover:bg-slate-700"
+              className="rounded-lg border border-slate-600/50 bg-slate-50 px-6 py-3 font-semibold text-slate-900 transition hover:bg-slate-700"
             >
               📋 Copy URL
             </button>

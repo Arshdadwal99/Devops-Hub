@@ -50,9 +50,9 @@ function formatStatus(value) {
 function StatusPill({ value }) {
   const tone =
     value === "success" || value === "healthy"
-      ? "bg-emerald-400/15 text-emerald-200 border-emerald-300/20"
+      ? "bg-emerald-400/15 text-emerald-700 border-emerald-300/20"
       : value === "critical"
-        ? "bg-red-400/15 text-red-200 border-red-300/20"
+        ? "bg-red-400/15 text-red-600 border-red-300/20"
         : "bg-sky-400/15 text-sky-200 border-sky-300/20";
 
   return (
@@ -74,7 +74,7 @@ function getLogText(entry) {
 
 function LogEntry({ entry, variant = "deployment" }) {
   const isObject = entry && typeof entry === "object";
-  const borderClass = variant === "error" ? "border-red-300/10 bg-red-500/5" : "border-white/5 bg-white/5";
+  const borderClass = variant === "error" ? "border-red-300/10 bg-red-500/5" : "border-slate-100 bg-white/5";
 
   if (!isObject) {
     return (
@@ -99,9 +99,9 @@ function ContainerStatusPill({ value }) {
   const normalized = String(value || "unknown").toLowerCase();
   const tone =
     normalized === "running"
-      ? "bg-emerald-400/15 text-emerald-200 border-emerald-300/20"
+      ? "bg-emerald-400/15 text-emerald-700 border-emerald-300/20"
       : normalized === "exited" || normalized === "stopped"
-        ? "bg-red-400/15 text-red-200 border-red-300/20"
+        ? "bg-red-400/15 text-red-600 border-red-300/20"
         : "bg-sky-400/15 text-sky-200 border-sky-300/20";
 
   return (
@@ -318,7 +318,7 @@ function Dashboard() {
 
   if (loading && !dashboard) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-white">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -336,14 +336,14 @@ function Dashboard() {
 
   if (error && !dashboard) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 p-4">
+      <div className="flex min-h-screen items-center justify-center bg-white p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           className="max-w-md rounded-3xl border border-red-500/30 bg-red-500/10 p-6 backdrop-blur-xl"
         >
           <div className="mb-4 text-4xl">⚠️</div>
-          <h2 className="text-2xl font-bold text-red-200">Connection Error</h2>
+          <h2 className="text-2xl font-bold text-red-600">Connection Error</h2>
           <p className="mt-3 text-sm text-red-100/80 whitespace-pre-wrap">{error}</p>
           <button
             onClick={() => window.location.reload()}
@@ -386,11 +386,11 @@ function Dashboard() {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-950/45 px-4 py-3 text-left transition hover:border-aurora/40 hover:bg-slate-900/80"
+              className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-white/45 px-4 py-3 text-left transition hover:border-aurora/40 hover:bg-white/80"
               aria-haspopup="menu"
               aria-expanded={menuOpen}
             >
-              <p className="text-sm font-semibold text-slate-100">{user.name}</p>
+              <p className="text-sm font-semibold text-slate-900">{user.name}</p>
 
               <span
                 className={`text-xs text-slate-400 transition ${menuOpen ? "rotate-180" : ""}`}
@@ -405,10 +405,10 @@ function Dashboard() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.18 }}
-                className="absolute right-0 z-20 mt-3 w-[280px] overflow-hidden rounded-[26px] border border-white/10 bg-slate-950/95 shadow-2xl backdrop-blur-xl"
+                className="absolute right-0 z-20 mt-3 w-[280px] overflow-hidden rounded-[26px] border border-slate-200 bg-white/95 shadow-2xl backdrop-blur-xl"
               >
-                <div className="border-b border-white/10 bg-[radial-gradient(circle_at_top_right,rgba(89,246,210,0.2),transparent_35%),linear-gradient(135deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-4">
-                  <p className="text-sm font-semibold text-slate-100">{user.name}</p>
+                <div className="border-b border-slate-200 bg-[radial-gradient(circle_at_top_right,rgba(89,246,210,0.2),transparent_35%),linear-gradient(135deg,rgba(15,23,42,0.96),rgba(2,6,23,0.98))] p-4">
+                  <p className="text-sm font-semibold text-slate-900">{user.name}</p>
                   <p className="mt-1 text-xs text-slate-400">{user.email}</p>
                 </div>
 
@@ -419,7 +419,7 @@ function Dashboard() {
                       setMenuOpen(false);
                       navigate("/integrations");
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-800/50"
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-50/50"
                   >
                     <span className="text-base">🔗</span>
                     <span className="font-medium">Integrations</span>
@@ -431,7 +431,7 @@ function Dashboard() {
                       setMenuOpen(false);
                       setShowSettings(true);
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-800/50"
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-50/50"
                   >
                     <span className="text-base">⚙️</span>
                     <span className="font-medium">Settings</span>
@@ -443,7 +443,7 @@ function Dashboard() {
                       setMenuOpen(false);
                       setShowHelp(true);
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-800/50"
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-50/50"
                   >
                     <span className="text-base">❓</span>
                     <span className="font-medium">Help</span>
@@ -455,13 +455,13 @@ function Dashboard() {
                       setMenuOpen(false);
                       setShowSupport(true);
                     }}
-                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-800/50"
+                    className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm text-slate-300 transition hover:bg-slate-50/50"
                   >
                     <span className="text-base">💬</span>
                     <span className="font-medium">Support</span>
                   </button>
 
-                  <div className="my-2 border-t border-white/10" />
+                  <div className="my-2 border-t border-slate-200" />
 
                   <button
                     type="button"
@@ -513,7 +513,7 @@ function Dashboard() {
               <button
                 type="button"
                 onClick={() => handleAction("restart")}
-                className="rounded-2xl border border-white/10 bg-white/8 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:bg-white/10"
+                className="rounded-2xl border border-slate-200 bg-white/8 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-white/10"
               >
                 Restart
               </button>
@@ -540,9 +540,9 @@ function Dashboard() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.08 }}
-                className={`rounded-3xl border border-white/10 bg-slate-950/40 p-5 text-left ${
+                className={`rounded-3xl border border-slate-200 bg-white/40 p-5 text-left ${
                   isContainersCard
-                    ? "cursor-pointer transition hover:border-aurora/40 hover:bg-slate-900/70 focus:outline-none focus:ring-2 focus:ring-aurora/60"
+                    ? "cursor-pointer transition hover:border-aurora/40 hover:bg-white/70 focus:outline-none focus:ring-2 focus:ring-aurora/60"
                     : ""
                 }`}
               >
@@ -583,7 +583,7 @@ function Dashboard() {
           </div>
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
-            <div className="rounded-3xl border border-white/10 bg-slate-950/35 p-5">
+            <div className="rounded-3xl border border-slate-200 bg-white/35 p-5">
               <p className="text-sm text-slate-400">Deployment</p>
               <div className="mt-3 flex items-center gap-3">
                 <StatusPill value={dashboard?.pipeline?.deploymentStatus || 'unknown'} />
@@ -596,7 +596,7 @@ function Dashboard() {
                   <span>Progress</span>
                   <span>{dashboard?.pipeline?.progress ?? 0}%</span>
                 </div>
-                <div className="h-3 rounded-full bg-slate-900">
+                <div className="h-3 rounded-full bg-white">
                   <div
                     className="h-full rounded-full bg-gradient-to-r from-aurora via-signal to-glow transition-all duration-500"
                     style={{ width: `${dashboard?.pipeline?.progress ?? 0}%` }}
@@ -605,9 +605,9 @@ function Dashboard() {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-slate-950/35 p-5">
+            <div className="rounded-3xl border border-slate-200 bg-white/35 p-5">
               <p className="text-sm text-slate-400">Last Commit</p>
-              <h3 className="mt-3 text-lg font-semibold text-slate-100">
+              <h3 className="mt-3 text-lg font-semibold text-slate-900">
                 {dashboard?.pipeline?.lastCommit?.message || 'No commits yet'}
               </h3>
               <p className="mt-4 text-sm text-slate-400">
@@ -621,7 +621,7 @@ function Dashboard() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-3xl border border-white/10 bg-slate-950/35 p-5">
+          <div className="mt-6 rounded-3xl border border-slate-200 bg-white/35 p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-sm text-slate-400">Workflow stages</p>
@@ -639,20 +639,20 @@ function Dashboard() {
               {(dashboard?.pipeline?.stages || [{ name: "Automated CI/CD setup", status: "pending" }]).map((stage) => (
                 <div
                   key={stage.name}
-                  className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/50 px-4 py-3"
+                  className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white/50 px-4 py-3"
                 >
-                  <span className="text-sm font-medium text-slate-200">{stage.name}</span>
+                  <span className="text-sm font-medium text-slate-800">{stage.name}</span>
                   <StatusPill value={stage.status || "pending"} />
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="mt-6 h-72 rounded-3xl border border-white/10 bg-slate-950/35 p-4">
+          <div className="mt-6 h-72 rounded-3xl border border-slate-200 bg-white/35 p-4">
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <p className="text-sm text-slate-400">Resource trend</p>
-                <p className="text-lg font-semibold text-slate-100">
+                <p className="text-lg font-semibold text-slate-900">
                   CPU + memory over the last 7 hours
                 </p>
               </div>
@@ -717,16 +717,16 @@ function Dashboard() {
                   Version {dashboard?.controlPanel?.currentVersion || 'N/A'}
                 </h2>
               </div>
-              <div className="rounded-2xl border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.25em] text-slate-300">
+              <div className="rounded-2xl border border-slate-200 px-4 py-2 text-xs uppercase tracking-[0.25em] text-slate-300">
                 {isPending ? "Updating" : "Ready"}
               </div>
             </div>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl border border-white/10 bg-slate-950/35 p-4">
+              <div className="rounded-3xl border border-slate-200 bg-white/35 p-4">
                 <p className="text-sm text-slate-400">Previous</p>
                 <p className="mt-2 text-2xl font-semibold">{dashboard?.controlPanel?.previousVersion || 'N/A'}</p>
               </div>
-              <div className="rounded-3xl border border-white/10 bg-slate-950/35 p-4">
+              <div className="rounded-3xl border border-slate-200 bg-white/35 p-4">
                 <p className="text-sm text-slate-400">Last Auto Deploy</p>
                 <p className="mt-2 text-base font-semibold">
                   {dashboard?.controlPanel?.lastDeploymentAt 
@@ -736,20 +736,20 @@ function Dashboard() {
               </div>
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-3xl border border-white/10 bg-slate-950/35 p-4">
+              <div className="rounded-3xl border border-slate-200 bg-white/35 p-4">
                 <p className="text-sm text-slate-400">Auto Deploy</p>
-                <p className={`mt-2 text-base font-semibold ${dashboard?.deployment?.autoDeployEnabled ? "text-emerald-200" : "text-slate-300"}`}>
+                <p className={`mt-2 text-base font-semibold ${dashboard?.deployment?.autoDeployEnabled ? "text-emerald-700" : "text-slate-300"}`}>
                   {dashboard?.deployment?.autoDeployEnabled ? "Auto Deploy Enabled ✅" : "Disabled"}
                 </p>
               </div>
-              <div className="rounded-3xl border border-white/10 bg-slate-950/35 p-4">
+              <div className="rounded-3xl border border-slate-200 bg-white/35 p-4">
                 <p className="text-sm text-slate-400">Deployment Status</p>
                 <p className="mt-2 text-base font-semibold">
                   {dashboard?.deployment?.autoDeployStatus || dashboard?.deployment?.status || "unknown"}
                 </p>
               </div>
             </div>
-            <div className="mt-4 rounded-3xl border border-aurora/20 bg-aurora/8 p-4 text-sm text-slate-200">
+            <div className="mt-4 rounded-3xl border border-aurora/20 bg-aurora/8 p-4 text-sm text-slate-800">
               <div className="font-semibold">Latest Deployment</div>
               <div className="mt-1">
                 {dashboard?.deployment?.lastDeployment?.version || dashboard?.controlPanel?.nextRecommendation || 'No deployments yet'}
@@ -809,7 +809,7 @@ function Dashboard() {
           </div>
 
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-4">
+            <div className="rounded-3xl border border-slate-200 bg-white/40 p-4">
               <p className="mb-3 text-sm font-semibold text-aurora">Deployment Logs</p>
               <div className="space-y-3 font-mono text-xs text-slate-300">
                 {normalizeLogList(dashboard?.logs?.deployment).length > 0 ? (
@@ -817,14 +817,14 @@ function Dashboard() {
                     <LogEntry key={entry?._id || idx} entry={entry} />
                   ))
                 ) : (
-                  <div className="rounded-2xl border border-white/5 bg-white/5 p-3 text-slate-500">
+                  <div className="rounded-2xl border border-slate-100 bg-white/5 p-3 text-slate-500">
                     No deployment logs yet
                   </div>
                 )}
               </div>
             </div>
-            <div className="rounded-3xl border border-white/10 bg-slate-950/40 p-4">
-              <p className="mb-3 text-sm font-semibold text-red-200">Error Logs</p>
+            <div className="rounded-3xl border border-slate-200 bg-white/40 p-4">
+              <p className="mb-3 text-sm font-semibold text-red-600">Error Logs</p>
               <div className="space-y-3 font-mono text-xs text-slate-300">
                 {normalizeLogList(dashboard?.logs?.errorLogs).length > 0 ? (
                   normalizeLogList(dashboard?.logs?.errorLogs).map((entry, idx) => (
@@ -860,7 +860,7 @@ function Dashboard() {
               dashboard.alerts.map((alert, idx) => (
                 <div
                   key={alert.id || `${alert.message}-${alert.timestamp}-${idx}`}
-                  className="rounded-3xl border border-white/10 bg-slate-950/40 p-4"
+                  className="rounded-3xl border border-slate-200 bg-white/40 p-4"
                 >
                   <div className="flex items-center justify-between gap-3">
                     <StatusPill value={alert.severity || 'info'} />
@@ -874,7 +874,7 @@ function Dashboard() {
                             type="button"
                             onClick={() => handleResolveAlert(alert.id)}
                             disabled={alertActionId === alert.id}
-                            className="rounded-lg border border-emerald-300/20 px-2.5 py-1 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded-lg border border-emerald-300/20 px-2.5 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             Dismiss
                           </button>
@@ -882,7 +882,7 @@ function Dashboard() {
                             type="button"
                             onClick={() => handleDeleteAlert(alert.id)}
                             disabled={alertActionId === alert.id}
-                            className="rounded-lg border border-red-300/20 px-2.5 py-1 text-xs font-semibold text-red-200 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="rounded-lg border border-red-300/20 px-2.5 py-1 text-xs font-semibold text-red-600 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             Delete
                           </button>
@@ -890,14 +890,14 @@ function Dashboard() {
                       )}
                     </div>
                   </div>
-                  <p className="mt-3 text-sm text-slate-200">{alert.message || 'No message'}</p>
+                  <p className="mt-3 text-sm text-slate-800">{alert.message || 'No message'}</p>
                 </div>
               ))
             ) : (
               <div className="rounded-3xl border border-emerald-300/20 bg-emerald-500/10 p-4">
                 <div className="flex items-center gap-3">
                   <span className="text-xl">✓</span>
-                  <p className="text-sm text-emerald-200">All systems operational. No active alerts.</p>
+                  <p className="text-sm text-emerald-700">All systems operational. No active alerts.</p>
                 </div>
               </div>
             )}
@@ -994,16 +994,16 @@ function Dashboard() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 p-4 backdrop-blur-sm"
           onClick={() => setShowContainers(false)}
         >
           <motion.div
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-[28px] border border-white/10 bg-slate-950 shadow-2xl"
+            className="max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-white/10 p-6">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 p-6">
               <div>
                 <p className="text-sm uppercase tracking-[0.3em] text-slate-400">
                   Docker
@@ -1015,7 +1015,7 @@ function Dashboard() {
               <button
                 type="button"
                 onClick={() => setShowContainers(false)}
-                className="rounded-xl border border-white/10 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+                className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-white/10"
               >
                 Close
               </button>
@@ -1036,11 +1036,11 @@ function Dashboard() {
                     return (
                       <article
                         key={id || getContainerName(container)}
-                        className="rounded-2xl border border-white/10 bg-slate-900/60 p-4"
+                        className="rounded-2xl border border-slate-200 bg-white/60 p-4"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <h3 className="truncate text-base font-semibold text-slate-100">
+                            <h3 className="truncate text-base font-semibold text-slate-900">
                               {getContainerName(container)}
                             </h3>
                             <p className="mt-1 truncate text-xs text-slate-500">
@@ -1067,7 +1067,7 @@ function Dashboard() {
                   })}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-6 text-sm text-slate-300">
+                <div className="rounded-2xl border border-slate-200 bg-white/60 p-6 text-sm text-slate-300">
                   No Docker containers found.
                 </div>
               )}
@@ -1088,36 +1088,36 @@ function Dashboard() {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-950/95 p-6 shadow-2xl"
+            className="w-full max-w-md rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-2xl"
           >
-            <h2 className="text-2xl font-bold text-slate-100">Settings</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Settings</h2>
             <p className="mt-2 text-sm text-slate-400">Manage your dashboard preferences</p>
 
             <div className="mt-6 space-y-4">
-              <div className="rounded-xl bg-slate-900/50 p-4">
+              <div className="rounded-xl bg-white/50 p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-slate-100">Dark Mode</p>
+                    <p className="font-medium text-slate-900">Dark Mode</p>
                     <p className="text-xs text-slate-400">Currently enabled</p>
                   </div>
                   <input type="checkbox" checked readOnly className="cursor-pointer" />
                 </div>
               </div>
 
-              <div className="rounded-xl bg-slate-900/50 p-4">
+              <div className="rounded-xl bg-white/50 p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium text-slate-100">Auto-refresh</p>
+                    <p className="font-medium text-slate-900">Auto-refresh</p>
                     <p className="text-xs text-slate-400">Updates every 10 seconds</p>
                   </div>
                   <input type="checkbox" checked readOnly className="cursor-pointer" />
                 </div>
               </div>
 
-              <div className="rounded-xl bg-slate-900/50 p-4">
+              <div className="rounded-xl bg-white/50 p-4">
                 <div>
-                  <p className="font-medium text-slate-100">Notification Sound</p>
-                  <select className="mt-2 w-full rounded-lg bg-slate-800 px-3 py-2 text-sm text-slate-100 border border-white/10">
+                  <p className="font-medium text-slate-900">Notification Sound</p>
+                  <select className="mt-2 w-full rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-900 border border-slate-200">
                     <option>Enabled</option>
                     <option>Disabled</option>
                   </select>
@@ -1128,7 +1128,7 @@ function Dashboard() {
             <div className="mt-6 flex gap-3">
               <button
                 onClick={() => setShowSettings(false)}
-                className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10"
+                className="flex-1 rounded-xl border border-slate-200 bg-white/5 px-4 py-2 text-sm font-medium text-slate-300 transition hover:bg-white/10"
               >
                 Close
               </button>
@@ -1156,9 +1156,9 @@ function Dashboard() {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-950/95 p-6 shadow-2xl"
+            className="w-full max-w-md rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-2xl"
           >
-            <h2 className="text-2xl font-bold text-slate-100">Help & Documentation</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Help & Documentation</h2>
             <p className="mt-2 text-sm text-slate-400">Find answers and learn how to use Devops hub</p>
 
             <div className="mt-6 space-y-3">
@@ -1166,9 +1166,9 @@ function Dashboard() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-xl bg-slate-900/50 p-4 transition hover:bg-slate-800/50"
+                className="block rounded-xl bg-white/50 p-4 transition hover:bg-slate-50/50"
               >
-                <p className="font-medium text-slate-100">📖 Documentation</p>
+                <p className="font-medium text-slate-900">📖 Documentation</p>
                 <p className="mt-1 text-xs text-slate-400">Read the complete user guide</p>
               </a>
 
@@ -1176,9 +1176,9 @@ function Dashboard() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-xl bg-slate-900/50 p-4 transition hover:bg-slate-800/50"
+                className="block rounded-xl bg-white/50 p-4 transition hover:bg-slate-50/50"
               >
-                <p className="font-medium text-slate-100">🎥 Video Tutorials</p>
+                <p className="font-medium text-slate-900">🎥 Video Tutorials</p>
                 <p className="mt-1 text-xs text-slate-400">Watch step-by-step guides</p>
               </a>
 
@@ -1186,9 +1186,9 @@ function Dashboard() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-xl bg-slate-900/50 p-4 transition hover:bg-slate-800/50"
+                className="block rounded-xl bg-white/50 p-4 transition hover:bg-slate-50/50"
               >
-                <p className="font-medium text-slate-100">❓ FAQ</p>
+                <p className="font-medium text-slate-900">❓ FAQ</p>
                 <p className="mt-1 text-xs text-slate-400">Common questions and answers</p>
               </a>
 
@@ -1196,9 +1196,9 @@ function Dashboard() {
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block rounded-xl bg-slate-900/50 p-4 transition hover:bg-slate-800/50"
+                className="block rounded-xl bg-white/50 p-4 transition hover:bg-slate-50/50"
               >
-                <p className="font-medium text-slate-100">⌨️ Keyboard Shortcuts</p>
+                <p className="font-medium text-slate-900">⌨️ Keyboard Shortcuts</p>
                 <p className="mt-1 text-xs text-slate-400">Master quick commands</p>
               </a>
             </div>
@@ -1226,39 +1226,39 @@ function Dashboard() {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-3xl border border-white/10 bg-slate-950/95 p-6 shadow-2xl"
+            className="w-full max-w-md rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-2xl"
           >
-            <h2 className="text-2xl font-bold text-slate-100">Support</h2>
+            <h2 className="text-2xl font-bold text-slate-900">Support</h2>
             <p className="mt-2 text-sm text-slate-400">Get help from our support team</p>
 
             <div className="mt-6 space-y-4">
               <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-4">
                 <p className="text-sm font-medium text-emerald-300">✓ Status: All Systems Operational</p>
-                <p className="mt-1 text-xs text-emerald-200/80">No issues reported</p>
+                <p className="mt-1 text-xs text-emerald-700/80">No issues reported</p>
               </div>
 
-              <div className="rounded-xl bg-slate-900/50 p-4">
-                <p className="text-sm font-medium text-slate-100">📧 Email Support</p>
+              <div className="rounded-xl bg-white/50 p-4">
+                <p className="text-sm font-medium text-slate-900">📧 Email Support</p>
                 <p className="mt-2 text-sm text-slate-300">support@pulseops.dev</p>
               </div>
 
-              <div className="rounded-xl bg-slate-900/50 p-4">
-                <p className="text-sm font-medium text-slate-100">💬 Live Chat</p>
+              <div className="rounded-xl bg-white/50 p-4">
+                <p className="text-sm font-medium text-slate-900">💬 Live Chat</p>
                 <p className="mt-1 text-xs text-slate-400">Available 24/7</p>
                 <button
                   onClick={() => setShowSupport(false)}
-                  className="mt-3 w-full rounded-lg bg-slate-800 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700"
+                  className="mt-3 w-full rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700"
                 >
                   Start Chat
                 </button>
               </div>
 
-              <div className="rounded-xl bg-slate-900/50 p-4">
-                <p className="text-sm font-medium text-slate-100">🐛 Report a Bug</p>
+              <div className="rounded-xl bg-white/50 p-4">
+                <p className="text-sm font-medium text-slate-900">🐛 Report a Bug</p>
                 <p className="mt-1 text-xs text-slate-400">Help us improve Devops hub</p>
                 <button
                   onClick={() => setShowSupport(false)}
-                  className="mt-3 w-full rounded-lg bg-slate-800 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700"
+                  className="mt-3 w-full rounded-lg bg-slate-50 px-3 py-2 text-xs font-medium text-slate-300 transition hover:bg-slate-700"
                 >
                   Report Issue
                 </button>

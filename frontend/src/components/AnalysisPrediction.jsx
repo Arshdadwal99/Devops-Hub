@@ -76,9 +76,9 @@ export default function AnalysisPrediction({ analysis, loading = false }) {
       </div>
 
       {/* Failure Probability */}
-      <div className="rounded-xl bg-slate-900/30 border border-white/10 p-5">
+      <div className="rounded-xl bg-white/30 border border-slate-200 p-5">
         <div className="flex items-center justify-between mb-3">
-          <label className="text-sm font-semibold text-slate-200">
+          <label className="text-sm font-semibold text-slate-800">
             Failure Probability
           </label>
           <span className="text-3xl font-bold text-white">
@@ -87,7 +87,7 @@ export default function AnalysisPrediction({ analysis, loading = false }) {
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-slate-800 rounded-full h-3 overflow-hidden">
+        <div className="w-full bg-slate-50 rounded-full h-3 overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${analysis.failure_probability}%` }}
@@ -111,7 +111,7 @@ export default function AnalysisPrediction({ analysis, loading = false }) {
 
       {/* Affected Stage */}
       {analysis.affected_stage && (
-        <div className="rounded-xl bg-slate-900/30 border border-white/10 p-4">
+        <div className="rounded-xl bg-white/30 border border-slate-200 p-4">
           <p className="text-sm font-semibold text-slate-300 mb-2">
             Affected Stage
           </p>
@@ -124,16 +124,16 @@ export default function AnalysisPrediction({ analysis, loading = false }) {
 
       {/* Confidence Score */}
       {analysis.confidence && (
-        <div className="rounded-xl bg-slate-900/30 border border-white/10 p-5">
+        <div className="rounded-xl bg-white/30 border border-slate-200 p-5">
           <div className="flex items-center justify-between mb-3">
-            <label className="text-sm font-semibold text-slate-200">
+            <label className="text-sm font-semibold text-slate-800">
               Analysis Confidence
             </label>
             <span className="text-2xl font-bold text-white">
               {analysis.confidence}%
             </span>
           </div>
-          <div className="w-full bg-slate-800 rounded-full h-2">
+          <div className="w-full bg-slate-50 rounded-full h-2">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${analysis.confidence}%` }}
@@ -147,13 +147,13 @@ export default function AnalysisPrediction({ analysis, loading = false }) {
       {/* Root Cause */}
       <div className="rounded-xl bg-red-500/10 border border-red-500/30 p-5">
         <p className="text-sm font-semibold text-red-300 mb-2">🎯 Root Cause</p>
-        <p className="text-slate-100 font-medium">{analysis.root_cause}</p>
+        <p className="text-slate-900 font-medium">{analysis.root_cause}</p>
       </div>
 
       {/* Explanation */}
       <div className="rounded-xl bg-aurora/10 border border-aurora/30 p-5">
         <p className="text-sm font-semibold text-aurora mb-2">💡 Details</p>
-        <p className="text-slate-200 text-sm leading-relaxed">
+        <p className="text-slate-800 text-sm leading-relaxed">
           {analysis.explanation}
         </p>
       </div>
@@ -211,7 +211,7 @@ export default function AnalysisPrediction({ analysis, loading = false }) {
 
       {/* Metadata */}
       {analysis.metadata && (
-        <div className="text-xs text-slate-400 bg-slate-900/30 rounded-lg p-3 border border-white/10">
+        <div className="text-xs text-slate-400 bg-white/30 rounded-lg p-3 border border-slate-200">
           <div className="grid grid-cols-2 gap-2">
             <div>
               <span className="font-semibold text-slate-300">Processing Time:</span>{" "}

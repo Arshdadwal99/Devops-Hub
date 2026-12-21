@@ -12,12 +12,12 @@ import {
 const FILTERS = ["all", "running", "stopped", "pending", "terminated"];
 
 const STATUS_STYLES = {
-  running: "border-emerald-500/30 bg-emerald-500/10 text-emerald-200",
-  stopped: "border-slate-500/30 bg-slate-500/10 text-slate-200",
-  pending: "border-amber-500/30 bg-amber-500/10 text-amber-200",
-  stopping: "border-amber-500/30 bg-amber-500/10 text-amber-200",
-  "shutting-down": "border-red-500/30 bg-red-500/10 text-red-200",
-  terminated: "border-red-500/30 bg-red-500/10 text-red-200",
+  running: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700",
+  stopped: "border-slate-500/30 bg-slate-500/10 text-slate-800",
+  pending: "border-amber-500/30 bg-amber-500/10 text-amber-700",
+  stopping: "border-amber-500/30 bg-amber-500/10 text-amber-700",
+  "shutting-down": "border-red-500/30 bg-red-500/10 text-red-600",
+  terminated: "border-red-500/30 bg-red-500/10 text-red-600",
 };
 
 function formatDate(value) {
@@ -35,7 +35,7 @@ function StatusBadge({ state }) {
   );
 }
 
-function StatCard({ label, value, accent = "text-slate-100" }) {
+function StatCard({ label, value, accent = "text-slate-900" }) {
   return (
     <article className="glass-panel rounded-lg p-4">
       <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">{label}</p>
@@ -164,7 +164,7 @@ export default function AWSInfrastructureManagement() {
       <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <p className="text-sm uppercase tracking-[0.3em] text-aurora">AWS Infrastructure</p>
-          <h1 className="mt-2 font-display text-4xl font-bold text-slate-100">Infrastructure Dashboard</h1>
+          <h1 className="mt-2 font-display text-4xl font-bold text-slate-900">Infrastructure Dashboard</h1>
           <p className="mt-2 max-w-2xl text-slate-400">
             Monitor EC2 instances across connected AWS accounts and operate them from one control surface.
           </p>
@@ -173,7 +173,7 @@ export default function AWSInfrastructureManagement() {
           <button
             type="button"
             onClick={() => loadInstances({ showLoading: false })}
-            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+            className="rounded-lg border border-slate-200 bg-white/5 px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-white/10"
           >
             {refreshing ? "Refreshing..." : "Refresh"}
           </button>
@@ -187,13 +187,13 @@ export default function AWSInfrastructureManagement() {
         </div>
       </div>
 
-      {error && <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-200">{error}</div>}
-      {notice && <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-200">{notice}</div>}
+      {error && <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-600">{error}</div>}
+      {notice && <div className="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-700">{notice}</div>}
 
       <section className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total Instances" value={stats.total || 0} />
-        <StatCard label="Running Instances" value={stats.running || 0} accent="text-emerald-200" />
-        <StatCard label="Stopped Instances" value={stats.stopped || 0} accent="text-slate-200" />
+        <StatCard label="Running Instances" value={stats.running || 0} accent="text-emerald-700" />
+        <StatCard label="Stopped Instances" value={stats.stopped || 0} accent="text-slate-800" />
         <StatCard label="Connected AWS Accounts" value={connectedAccountsCount || connectedAccounts.length || 0} accent="text-signal" />
       </section>
 
@@ -203,12 +203,12 @@ export default function AWSInfrastructureManagement() {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search by name or instance ID"
-            className="rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2.5 text-sm text-slate-100 outline-none transition placeholder:text-slate-500 focus:border-aurora/60"
+            className="rounded-lg border border-slate-700 bg-white/60 px-4 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-aurora/60"
           />
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2.5 text-sm text-slate-100 outline-none transition focus:border-aurora/60"
+            className="rounded-lg border border-slate-700 bg-white/60 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-aurora/60"
           >
             {FILTERS.map((filter) => (
               <option key={filter} value={filter}>
@@ -219,7 +219,7 @@ export default function AWSInfrastructureManagement() {
           <select
             value={regionFilter}
             onChange={(event) => setRegionFilter(event.target.value)}
-            className="rounded-lg border border-slate-700 bg-slate-950/60 px-4 py-2.5 text-sm text-slate-100 outline-none transition focus:border-aurora/60"
+            className="rounded-lg border border-slate-700 bg-white/60 px-4 py-2.5 text-sm text-slate-900 outline-none transition focus:border-aurora/60"
           >
             <option value="all">All regions</option>
             {regions.map((region) => (
@@ -229,8 +229,8 @@ export default function AWSInfrastructureManagement() {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-lg border border-white/10 bg-slate-950/55">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+      <section className="overflow-hidden rounded-lg border border-slate-200 bg-white/55">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
           <h2 className="text-sm font-semibold uppercase tracking-[0.22em] text-slate-300">EC2 Instances</h2>
           <span className="text-xs text-slate-500">{instances.length} shown</span>
         </div>
@@ -239,7 +239,7 @@ export default function AWSInfrastructureManagement() {
           <div className="p-10 text-center text-slate-400">Loading AWS infrastructure...</div>
         ) : instances.length === 0 ? (
           <div className="p-10 text-center">
-            <h3 className="text-lg font-semibold text-slate-100">No instances found</h3>
+            <h3 className="text-lg font-semibold text-slate-900">No instances found</h3>
             <p className="mt-2 text-sm text-slate-400">Connect an AWS account, create infrastructure, or adjust the filters.</p>
             <button
               type="button"
@@ -252,7 +252,7 @@ export default function AWSInfrastructureManagement() {
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-800">
-              <thead className="bg-slate-950/70">
+              <thead className="bg-white/70">
                 <tr>
                   {["Name", "Instance ID", "Public IP", "State", "Region", "Instance Type", "Launch Time", "Actions"].map((heading) => (
                     <th key={heading} className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
@@ -264,7 +264,7 @@ export default function AWSInfrastructureManagement() {
               <tbody className="divide-y divide-slate-800">
                 {instances.map((instance) => (
                   <tr key={`${instance.region}:${instance.instanceId}`} className="align-top transition hover:bg-white/[0.03]">
-                    <td className="px-4 py-4 font-semibold text-slate-100">{instance.instanceName || "Unnamed"}</td>
+                    <td className="px-4 py-4 font-semibold text-slate-900">{instance.instanceName || "Unnamed"}</td>
                     <td className="px-4 py-4 font-mono text-xs text-slate-300">{instance.instanceId}</td>
                     <td className="px-4 py-4 font-mono text-sm text-slate-300">{instance.publicIp || "None"}</td>
                     <td className="px-4 py-4"><StatusBadge state={instance.state} /></td>
@@ -273,13 +273,13 @@ export default function AWSInfrastructureManagement() {
                     <td className="px-4 py-4 text-sm text-slate-300">{formatDate(instance.launchTime)}</td>
                     <td className="px-4 py-4">
                       <div className="flex min-w-80 flex-wrap gap-2">
-                        <button disabled={!canStart(instance.state) || actionId === `start:${instance.instanceId}`} onClick={() => runAction(instance, "start", startAWSInstance)} className="rounded border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-40">Start</button>
-                        <button disabled={!canStop(instance.state) || actionId === `stop:${instance.instanceId}`} onClick={() => runAction(instance, "stop", stopAWSInstance)} className="rounded border border-amber-500/40 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/10 disabled:cursor-not-allowed disabled:opacity-40">Stop</button>
+                        <button disabled={!canStart(instance.state) || actionId === `start:${instance.instanceId}`} onClick={() => runAction(instance, "start", startAWSInstance)} className="rounded border border-emerald-500/40 px-3 py-1.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-500/10 disabled:cursor-not-allowed disabled:opacity-40">Start</button>
+                        <button disabled={!canStop(instance.state) || actionId === `stop:${instance.instanceId}`} onClick={() => runAction(instance, "stop", stopAWSInstance)} className="rounded border border-amber-500/40 px-3 py-1.5 text-xs font-semibold text-amber-700 transition hover:bg-amber-500/10 disabled:cursor-not-allowed disabled:opacity-40">Stop</button>
                         <button disabled={!canRestart(instance.state) || actionId === `restart:${instance.instanceId}`} onClick={() => runAction(instance, "restart", restartAWSInstance)} className="rounded border border-signal/40 px-3 py-1.5 text-xs font-semibold text-signal transition hover:bg-signal/10 disabled:cursor-not-allowed disabled:opacity-40">Reboot</button>
-                        <button disabled={!canTerminate(instance.state) || actionId === `terminate:${instance.instanceId}`} onClick={() => runAction(instance, "terminate", terminateAWSInstance)} className="rounded border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-200 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40">Terminate</button>
-                        <Link to={`/aws/infrastructure/${instance.instanceId}`} className="rounded border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10">SSH Info</Link>
-                        <Link to={`/aws/infrastructure/${instance.instanceId}`} className="rounded border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10">View Details</Link>
-                        <a href={instance.awsConsoleUrl} target="_blank" rel="noreferrer" className="rounded border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10">Open AWS Console</a>
+                        <button disabled={!canTerminate(instance.state) || actionId === `terminate:${instance.instanceId}`} onClick={() => runAction(instance, "terminate", terminateAWSInstance)} className="rounded border border-red-500/40 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-500/10 disabled:cursor-not-allowed disabled:opacity-40">Terminate</button>
+                        <Link to={`/aws/infrastructure/${instance.instanceId}`} className="rounded border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:bg-white/10">SSH Info</Link>
+                        <Link to={`/aws/infrastructure/${instance.instanceId}`} className="rounded border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:bg-white/10">View Details</Link>
+                        <a href={instance.awsConsoleUrl} target="_blank" rel="noreferrer" className="rounded border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-800 transition hover:bg-white/10">Open AWS Console</a>
                       </div>
                     </td>
                   </tr>

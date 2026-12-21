@@ -21,9 +21,9 @@ const PROVISIONING_STEPS = [
 
 function DetailCard({ label, value }) {
   return (
-    <div className="rounded-lg bg-slate-800/30 p-3">
+    <div className="rounded-lg bg-slate-50/30 p-3">
       <p className="text-xs text-slate-400 font-medium uppercase tracking-wide">{label}</p>
-      <p className="mt-1 text-sm font-mono text-slate-200 break-all">{value}</p>
+      <p className="mt-1 text-sm font-mono text-slate-800 break-all">{value}</p>
     </div>
   );
 }
@@ -411,11 +411,11 @@ export default function AWSInfrastructureProvisioning() {
                 : `/aws/${connectionId}`
             )
           }
-          className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200 mb-4"
+          className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800 mb-4"
         >
           ← Back
         </button>
-        <h1 className="text-3xl font-bold text-slate-100">Create Infrastructure</h1>
+        <h1 className="text-3xl font-bold text-slate-900">Create Infrastructure</h1>
         <p className="mt-2 text-slate-400">
           Provision a new EC2 instance in {connection.connectionName}
         </p>
@@ -438,7 +438,7 @@ export default function AWSInfrastructureProvisioning() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl"
         >
           {/* Step 1: Instance Type */}
           {wizardStep === 1 && (
@@ -448,7 +448,7 @@ export default function AWSInfrastructureProvisioning() {
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-slate-100 mb-6">Select Instance Type</h2>
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">Select Instance Type</h2>
                 <p className="text-slate-400 mb-6">
                   Choose the compute capacity for your EC2 instance
                 </p>
@@ -472,7 +472,7 @@ export default function AWSInfrastructureProvisioning() {
                       className={`flex items-start gap-4 rounded-lg border-2 p-4 cursor-pointer transition ${
                         instanceType === type.name
                           ? "border-emerald-500/50 bg-emerald-500/10"
-                          : "border-slate-700 bg-slate-800/30 hover:border-slate-600"
+                          : "border-slate-700 bg-slate-50/30 hover:border-slate-600"
                       }`}
                     >
                       <input
@@ -485,9 +485,9 @@ export default function AWSInfrastructureProvisioning() {
                       />
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-slate-100">{type.name}</span>
+                          <span className="font-bold text-slate-900">{type.name}</span>
                           {type.recommended && (
-                            <span className="text-xs font-semibold px-2 py-1 rounded bg-emerald-500/20 text-emerald-200">
+                            <span className="text-xs font-semibold px-2 py-1 rounded bg-emerald-500/20 text-emerald-700">
                               RECOMMENDED
                             </span>
                           )}
@@ -503,13 +503,13 @@ export default function AWSInfrastructureProvisioning() {
               <div className="flex gap-3 pt-6">
                 <button
                   onClick={() => navigate(`/aws/${connectionId}`)}
-                  className="flex-1 rounded-lg border border-slate-600 bg-slate-800/30 px-6 py-3 font-semibold text-slate-200 transition hover:bg-slate-800/50"
+                  className="flex-1 rounded-lg border border-slate-600 bg-slate-50/30 px-6 py-3 font-semibold text-slate-800 transition hover:bg-slate-50/50"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={() => setWizardStep(2)}
-                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
                 >
                   Next
                 </button>
@@ -525,7 +525,7 @@ export default function AWSInfrastructureProvisioning() {
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-slate-100 mb-6">Select Operating System</h2>
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">Select Operating System</h2>
                 <p className="text-slate-400 mb-6">Choose the operating system for your instance</p>
 
                 <div className="space-y-3">
@@ -548,7 +548,7 @@ export default function AWSInfrastructureProvisioning() {
                       className={`flex items-start gap-4 rounded-lg border-2 p-4 cursor-pointer transition ${
                         os === osOption.name
                           ? "border-emerald-500/50 bg-emerald-500/10"
-                          : "border-slate-700 bg-slate-800/30 hover:border-slate-600"
+                          : "border-slate-700 bg-slate-50/30 hover:border-slate-600"
                       }`}
                     >
                       <input
@@ -560,7 +560,7 @@ export default function AWSInfrastructureProvisioning() {
                         className="mt-1 flex-shrink-0"
                       />
                       <div className="flex-1">
-                        <span className="font-bold text-slate-100">{osOption.displayName}</span>
+                        <span className="font-bold text-slate-900">{osOption.displayName}</span>
                         <p className="text-sm text-slate-400 mt-1">{osOption.notes}</p>
                         <p className="text-xs text-slate-500 mt-2">Default user: {osOption.defaultUser}</p>
                       </div>
@@ -572,13 +572,13 @@ export default function AWSInfrastructureProvisioning() {
               <div className="flex gap-3 pt-6">
                 <button
                   onClick={() => setWizardStep(1)}
-                  className="flex-1 rounded-lg border border-slate-600 bg-slate-800/30 px-6 py-3 font-semibold text-slate-200 transition hover:bg-slate-800/50"
+                  className="flex-1 rounded-lg border border-slate-600 bg-slate-50/30 px-6 py-3 font-semibold text-slate-800 transition hover:bg-slate-50/50"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setWizardStep(3)}
-                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
                 >
                   Next
                 </button>
@@ -594,12 +594,12 @@ export default function AWSInfrastructureProvisioning() {
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-slate-100 mb-6">Configure Storage</h2>
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">Configure Storage</h2>
                 <p className="text-slate-400 mb-6">Set the volume size for your instance</p>
 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-200 mb-3">
+                    <label className="block text-sm font-semibold text-slate-800 mb-3">
                       Storage Size (GB)
                     </label>
                     <div className="flex items-center gap-4">
@@ -620,7 +620,7 @@ export default function AWSInfrastructureProvisioning() {
                         }}
                         min="20"
                         max="100"
-                        className="w-16 rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-2 text-slate-100 text-right"
+                        className="w-16 rounded-lg border border-slate-700 bg-slate-50/50 px-3 py-2 text-slate-900 text-right"
                       />
                       <span className="text-slate-400">GB</span>
                     </div>
@@ -629,7 +629,7 @@ export default function AWSInfrastructureProvisioning() {
                     </p>
                   </div>
 
-                  <div className="rounded-lg bg-slate-800/50 p-4 mt-6">
+                  <div className="rounded-lg bg-slate-50/50 p-4 mt-6">
                     <p className="text-sm text-slate-300">
                       <strong>💡 Tip:</strong> Start with 30-50 GB for most applications. You can expand
                       storage later.
@@ -641,13 +641,13 @@ export default function AWSInfrastructureProvisioning() {
               <div className="flex gap-3 pt-6">
                 <button
                   onClick={() => setWizardStep(2)}
-                  className="flex-1 rounded-lg border border-slate-600 bg-slate-800/30 px-6 py-3 font-semibold text-slate-200 transition hover:bg-slate-800/50"
+                  className="flex-1 rounded-lg border border-slate-600 bg-slate-50/30 px-6 py-3 font-semibold text-slate-800 transition hover:bg-slate-50/50"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setWizardStep(4)}
-                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
                 >
                   Next
                 </button>
@@ -663,11 +663,11 @@ export default function AWSInfrastructureProvisioning() {
               className="space-y-6"
             >
               <div>
-                <h2 className="text-2xl font-bold text-slate-100 mb-6">Review Configuration</h2>
+                <h2 className="text-2xl font-bold text-slate-900 mb-6">Review Configuration</h2>
 
                 {/* Instance Name */}
                 <div className="mb-6">
-                  <label className="block text-sm font-semibold text-slate-200 mb-2">
+                  <label className="block text-sm font-semibold text-slate-800 mb-2">
                     Instance Name
                   </label>
                   <input
@@ -675,32 +675,32 @@ export default function AWSInfrastructureProvisioning() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g., my-devops-server"
-                    className="w-full rounded-lg border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full rounded-lg border border-slate-700 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                   />
                 </div>
 
                 {/* Configuration Summary */}
-                <div className="rounded-lg bg-slate-800/30 p-6 space-y-3">
-                  <h3 className="font-semibold text-slate-100 mb-4">Configuration Summary</h3>
+                <div className="rounded-lg bg-slate-50/30 p-6 space-y-3">
+                  <h3 className="font-semibold text-slate-900 mb-4">Configuration Summary</h3>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
                       <p className="text-xs text-slate-400 font-medium">Instance Type</p>
-                      <p className="text-sm text-slate-200 mt-1">{instanceType}</p>
+                      <p className="text-sm text-slate-800 mt-1">{instanceType}</p>
                     </div>
                     <div>
                       <p className="text-xs text-slate-400 font-medium">Operating System</p>
-                      <p className="text-sm text-slate-200 mt-1">
+                      <p className="text-sm text-slate-800 mt-1">
                         {os === "ubuntu" ? "Ubuntu 22.04 LTS" : "Amazon Linux 2023"}
                       </p>
                     </div>
                     <div>
                       <p className="text-xs text-slate-400 font-medium">Storage</p>
-                      <p className="text-sm text-slate-200 mt-1">{storageSize} GB</p>
+                      <p className="text-sm text-slate-800 mt-1">{storageSize} GB</p>
                     </div>
                     <div>
                       <p className="text-xs text-slate-400 font-medium">Region</p>
-                      <p className="text-sm text-slate-200 mt-1">{selectedRegion}</p>
+                      <p className="text-sm text-slate-800 mt-1">{selectedRegion}</p>
                     </div>
                   </div>
 
@@ -718,14 +718,14 @@ export default function AWSInfrastructureProvisioning() {
               <div className="flex gap-3 pt-6">
                 <button
                   onClick={() => setWizardStep(3)}
-                  className="flex-1 rounded-lg border border-slate-600 bg-slate-800/30 px-6 py-3 font-semibold text-slate-200 transition hover:bg-slate-800/50"
+                  className="flex-1 rounded-lg border border-slate-600 bg-slate-50/30 px-6 py-3 font-semibold text-slate-800 transition hover:bg-slate-50/50"
                 >
                   Previous
                 </button>
                 <button
                   onClick={handleStartProvisioning}
                   disabled={!name || provisioning}
-                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex-1 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {provisioning ? "Creating..." : "Create Infrastructure"}
                 </button>
@@ -740,9 +740,9 @@ export default function AWSInfrastructureProvisioning() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl"
+          className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl"
         >
-          <h2 className="text-2xl font-bold text-slate-100 mb-8">Provisioning Infrastructure</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-8">Provisioning Infrastructure</h2>
 
           {/* Progress Bar */}
           <div className="mb-8">
@@ -750,7 +750,7 @@ export default function AWSInfrastructureProvisioning() {
               <span className="text-sm font-medium text-slate-300">Overall Progress</span>
               <span className="text-sm font-semibold text-emerald-400">{Math.floor(progress)}%</span>
             </div>
-            <div className="h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div className="h-3 bg-slate-50 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${progress}%` }}
@@ -785,7 +785,7 @@ export default function AWSInfrastructureProvisioning() {
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: idx * 0.1 }}
-                className="flex items-center gap-3 rounded-lg bg-slate-800/30 p-4 border border-slate-700/50"
+                className="flex items-center gap-3 rounded-lg bg-slate-50/30 p-4 border border-slate-700/50"
               >
                 <div className="flex-shrink-0 w-6 h-6">
                   {step.status === "complete" && (
@@ -860,8 +860,8 @@ export default function AWSInfrastructureProvisioning() {
           </div>
 
           {/* Infrastructure Details */}
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
-            <h3 className="text-xl font-bold text-slate-100 mb-6">Infrastructure Details</h3>
+          <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
+            <h3 className="text-xl font-bold text-slate-900 mb-6">Infrastructure Details</h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <DetailCard label="Instance ID" value={createdInfrastructure.instanceId} />
@@ -876,8 +876,8 @@ export default function AWSInfrastructureProvisioning() {
           </div>
 
           {/* Bootstrap Information */}
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
-            <h3 className="text-xl font-bold text-slate-100 mb-6">Installed Services</h3>
+          <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
+            <h3 className="text-xl font-bold text-slate-900 mb-6">Installed Services</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
                 { name: "Docker", icon: "🐳", status: true },
@@ -889,10 +889,10 @@ export default function AWSInfrastructureProvisioning() {
                 { name: "Port 80 (HTTP)", icon: "🌍", status: true },
                 { name: "Port 443 (HTTPS)", icon: "🔒", status: true },
               ].map((item, idx) => (
-                <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-slate-800/30">
+                <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50/30">
                   <span className="text-2xl">{item.icon}</span>
                   <div className="flex-1">
-                    <p className="font-medium text-slate-200">{item.name}</p>
+                    <p className="font-medium text-slate-800">{item.name}</p>
                   </div>
                   <span className="text-emerald-400">✓</span>
                 </div>
@@ -907,7 +907,7 @@ export default function AWSInfrastructureProvisioning() {
               <li className="flex gap-3">
                 <span className="font-bold text-blue-400 flex-shrink-0">1.</span>
                 <span>
-                  SSH into your instance: <code className="text-xs font-mono bg-slate-800/50 px-2 py-1 rounded">ssh -i key.pem ubuntu@{createdInfrastructure.publicIp}</code>
+                  SSH into your instance: <code className="text-xs font-mono bg-slate-50/50 px-2 py-1 rounded">ssh -i key.pem ubuntu@{createdInfrastructure.publicIp}</code>
                 </span>
               </li>
               <li className="flex gap-3">
@@ -929,7 +929,7 @@ export default function AWSInfrastructureProvisioning() {
           <div className="grid grid-cols-2 gap-4">
             <button
               onClick={() => navigate(`/aws/${connectionId}/infrastructure`)}
-              className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+              className="rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
             >
               📊 View Infrastructure
             </button>

@@ -15,7 +15,7 @@ function InfoItem({ label, value }) {
   return (
     <div className="flex flex-col">
       <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">{label}</span>
-      <span className="text-sm text-slate-100 font-medium mt-1">{value || "—"}</span>
+      <span className="text-sm text-slate-900 font-medium mt-1">{value || "—"}</span>
     </div>
   );
 }
@@ -203,11 +203,11 @@ export default function AWSConnection() {
       <div className="mb-8">
         <button
           onClick={() => navigate("/integrations")}
-          className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200"
+          className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800"
         >
           ← Back to Integrations
         </button>
-        <h1 className="text-3xl font-bold text-slate-100">AWS Account Management</h1>
+        <h1 className="text-3xl font-bold text-slate-900">AWS Account Management</h1>
         <p className="mt-2 text-slate-400">
           Connect and manage AWS accounts for infrastructure provisioning
         </p>
@@ -224,7 +224,7 @@ export default function AWSConnection() {
             <span className="text-lg flex-shrink-0">❌</span>
             <div className="flex-grow">
               <div className="font-semibold">{error}</div>
-              <div className="mt-2 text-xs text-red-200/70 font-mono">
+              <div className="mt-2 text-xs text-red-600/70 font-mono">
                 💡 Check browser console (F12) and backend logs for detailed debugging information
               </div>
             </div>
@@ -256,24 +256,24 @@ export default function AWSConnection() {
                   key={conn._id}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-6 backdrop-blur-xl hover:border-emerald-500/30 transition"
+                  className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-6 backdrop-blur-xl hover:border-emerald-500/30 transition"
                 >
                   <div className="flex items-start justify-between mb-6">
                     <div>
-                      <h3 className="text-xl font-bold text-slate-100 flex items-center gap-2">
+                      <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                         <span className="text-2xl">☁️</span>
                         {conn.connectionName}
                       </h3>
                       <p className="mt-2 text-slate-400">{conn.accountName}</p>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-full px-3 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-500/50">
+                      <span className="rounded-full px-3 py-1 text-xs font-semibold bg-emerald-500/20 text-emerald-700 border border-emerald-500/50">
                         ✓ Connected
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 pb-6 border-b border-white/10">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6 pb-6 border-b border-slate-200">
                     <InfoItem label="Account ID" value={conn.accountId} />
                     <InfoItem label="Region" value={conn.region} />
                     <InfoItem label="Infrastructure" value={infrastructure?.filter((i) => i.awsConnectionId._id === conn._id).length || 0} />
@@ -286,7 +286,7 @@ export default function AWSConnection() {
                         setSelectedConnection(conn);
                         setView("dashboard");
                       }}
-                      className="flex-1 min-w-[200px] rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+                      className="flex-1 min-w-[200px] rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-4 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
                     >
                       📊 Dashboard
                     </button>
@@ -306,7 +306,7 @@ export default function AWSConnection() {
                     <button
                       onClick={() => handleDisconnect(conn._id)}
                       disabled={loading}
-                      className="rounded-lg border border-red-500/50 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-200 transition hover:bg-red-500/20 disabled:opacity-50"
+                      className="rounded-lg border border-red-500/50 bg-red-500/10 px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-500/20 disabled:opacity-50"
                     >
                       🔌 Disconnect
                     </button>
@@ -318,7 +318,7 @@ export default function AWSConnection() {
 
           <button
             onClick={() => setView("connect")}
-            className="w-full rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20"
+            className="w-full rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20"
           >
             + Add New AWS Account
           </button>
@@ -337,16 +337,16 @@ export default function AWSConnection() {
               setView("list");
               setSelectedConnection(null);
             }}
-            className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200 mb-4"
+            className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800 mb-4"
           >
             ← Back to Connections
           </button>
 
           {/* Account Dashboard */}
-          <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
+          <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
             <div className="flex items-start justify-between mb-8">
               <div>
-                <h2 className="text-2xl font-bold text-slate-100 flex items-center gap-3">
+                <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-3">
                   <span className="text-3xl">☁️</span>
                   {selectedConnection.connectionName}
                 </h2>
@@ -354,35 +354,35 @@ export default function AWSConnection() {
               </div>
               <div className="text-right">
                 <div className="text-sm text-slate-400">Status</div>
-                <div className="text-2xl font-bold text-emerald-200 mt-1">✅ Connected</div>
+                <div className="text-2xl font-bold text-emerald-700 mt-1">✅ Connected</div>
               </div>
             </div>
 
             {/* Account Details */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 pb-8 border-b border-white/10">
-              <div className="rounded-lg bg-slate-800/30 p-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 pb-8 border-b border-slate-200">
+              <div className="rounded-lg bg-slate-50/30 p-4">
                 <div className="text-xs font-semibold text-slate-400 uppercase mb-2">AWS Account ID</div>
-                <div className="font-mono text-lg text-slate-100">{selectedConnection.accountId}</div>
+                <div className="font-mono text-lg text-slate-900">{selectedConnection.accountId}</div>
               </div>
-              <div className="rounded-lg bg-slate-800/30 p-4">
+              <div className="rounded-lg bg-slate-50/30 p-4">
                 <div className="text-xs font-semibold text-slate-400 uppercase mb-2">Account Alias</div>
-                <div className="text-lg text-slate-100">{selectedConnection.accountName}</div>
+                <div className="text-lg text-slate-900">{selectedConnection.accountName}</div>
               </div>
-              <div className="rounded-lg bg-slate-800/30 p-4">
+              <div className="rounded-lg bg-slate-50/30 p-4">
                 <div className="text-xs font-semibold text-slate-400 uppercase mb-2">Connected Region</div>
-                <div className="text-lg text-slate-100">{selectedConnection.region}</div>
+                <div className="text-lg text-slate-900">{selectedConnection.region}</div>
               </div>
-              <div className="rounded-lg bg-slate-800/30 p-4">
+              <div className="rounded-lg bg-slate-50/30 p-4">
                 <div className="text-xs font-semibold text-slate-400 uppercase mb-2">Connection Status</div>
-                <div className="text-lg text-emerald-200 font-semibold">Active</div>
+                <div className="text-lg text-emerald-700 font-semibold">Active</div>
               </div>
-              <div className="rounded-lg bg-slate-800/30 p-4">
+              <div className="rounded-lg bg-slate-50/30 p-4">
                 <div className="text-xs font-semibold text-slate-400 uppercase mb-2">Connected At</div>
-                <div className="text-lg text-slate-100">{new Date(selectedConnection.validatedAt).toLocaleDateString()}</div>
+                <div className="text-lg text-slate-900">{new Date(selectedConnection.validatedAt).toLocaleDateString()}</div>
               </div>
-              <div className="rounded-lg bg-slate-800/30 p-4">
+              <div className="rounded-lg bg-slate-50/30 p-4">
                 <div className="text-xs font-semibold text-slate-400 uppercase mb-2">Infrastructure Count</div>
-                <div className="text-lg text-slate-100 font-bold">{infrastructure?.filter((i) => i.awsConnectionId._id === selectedConnection._id).length || 0}</div>
+                <div className="text-lg text-slate-900 font-bold">{infrastructure?.filter((i) => i.awsConnectionId._id === selectedConnection._id).length || 0}</div>
               </div>
             </div>
 
@@ -390,7 +390,7 @@ export default function AWSConnection() {
             <div className="flex gap-3 flex-wrap">
               <button
                 onClick={() => navigate(`/aws/${selectedConnection._id}/provision`)}
-                className="flex-1 min-w-[250px] rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20 flex items-center justify-center gap-2"
+                className="flex-1 min-w-[250px] rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20 flex items-center justify-center gap-2"
               >
                 <span className="text-xl">⚙️</span>
                 Create Infrastructure
@@ -407,29 +407,29 @@ export default function AWSConnection() {
 
           {/* Infrastructure List */}
           {infrastructure.filter((i) => i.awsConnectionId._id === selectedConnection._id).length > 0 && (
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
-              <h3 className="text-xl font-bold text-slate-100 mb-6">Infrastructure Instances</h3>
+            <div className="rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-900/80 to-slate-900/40 p-8 backdrop-blur-xl">
+              <h3 className="text-xl font-bold text-slate-900 mb-6">Infrastructure Instances</h3>
               <div className="space-y-3 max-h-96 overflow-y-auto">
                 {infrastructure
                   .filter((i) => i.awsConnectionId._id === selectedConnection._id)
                   .map((inf) => (
                     <div
                       key={inf._id}
-                      className="flex items-center justify-between p-4 rounded-lg border border-slate-700/50 bg-slate-800/20 hover:border-slate-600 transition cursor-pointer"
+                      className="flex items-center justify-between p-4 rounded-lg border border-slate-700/50 bg-slate-50/20 hover:border-slate-600 transition cursor-pointer"
                       onClick={() => navigate("/aws/infrastructure")}
                     >
                       <div className="flex-1">
-                        <div className="font-semibold text-slate-100">{inf.instanceId}</div>
+                        <div className="font-semibold text-slate-900">{inf.instanceId}</div>
                         <div className="text-sm text-slate-400 mt-1">{inf.instanceType} • {inf.operatingSystem} • {inf.region}</div>
                       </div>
                       <div className="text-right">
                         <span className={`inline-block px-2 py-1 rounded text-xs font-semibold ${
                           inf.deploymentStatus === "ready"
-                            ? "bg-emerald-500/20 text-emerald-200"
+                            ? "bg-emerald-500/20 text-emerald-700"
                             : inf.deploymentStatus === "provisioning"
                             ? "bg-blue-500/20 text-blue-200"
                             : inf.deploymentStatus === "error"
-                            ? "bg-red-500/20 text-red-200"
+                            ? "bg-red-500/20 text-red-600"
                             : "bg-slate-700/20 text-slate-300"
                         }`}>
                           {inf.deploymentStatus}
@@ -452,17 +452,17 @@ export default function AWSConnection() {
         >
           <button
             onClick={() => setView("list")}
-            className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200 mb-4"
+            className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800 mb-4"
           >
             ← Back to Connections
           </button>
 
-          <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-8 backdrop-blur-xl">
-            <h2 className="mb-6 text-2xl font-bold text-slate-100">Connect New AWS Account</h2>
+          <div className="rounded-2xl border border-slate-200 bg-white/60 p-8 backdrop-blur-xl">
+            <h2 className="mb-6 text-2xl font-bold text-slate-900">Connect New AWS Account</h2>
 
             <form onSubmit={handleConnect} className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-slate-200 mb-2">
+                <label className="block text-sm font-semibold text-slate-800 mb-2">
                   Connection Name
                 </label>
                 <input
@@ -470,18 +470,18 @@ export default function AWSConnection() {
                   value={connectionName}
                   onChange={(e) => setConnectionName(e.target.value)}
                   placeholder="e.g., My AWS Account"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-200 mb-2">
+                <label className="block text-sm font-semibold text-slate-800 mb-2">
                   AWS Region
                 </label>
                 <select
                   value={region}
                   onChange={(e) => setRegion(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-slate-100 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-50/50 px-4 py-2.5 text-slate-900 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 >
                   {AWS_REGIONS.map((r) => (
                     <option key={r.value} value={r.value}>
@@ -495,7 +495,7 @@ export default function AWSConnection() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-200 mb-2">
+                <label className="block text-sm font-semibold text-slate-800 mb-2">
                   AWS Access Key ID
                 </label>
                 <input
@@ -503,7 +503,7 @@ export default function AWSConnection() {
                   value={accessKeyId}
                   onChange={(e) => setAccessKeyId(e.target.value)}
                   placeholder="AKIA..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
                 <p className="mt-2 text-xs text-slate-400">
                   Found in AWS IAM console → Security credentials → Access keys
@@ -511,7 +511,7 @@ export default function AWSConnection() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-200 mb-2">
+                <label className="block text-sm font-semibold text-slate-800 mb-2">
                   AWS Secret Access Key
                 </label>
                 <input
@@ -519,7 +519,7 @@ export default function AWSConnection() {
                   value={secretAccessKey}
                   onChange={(e) => setSecretAccessKey(e.target.value)}
                   placeholder="●●●●●●●●●●●●●●●●●●●●"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-800/50 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-50/50 px-4 py-2.5 text-slate-900 placeholder:text-slate-500 focus:border-emerald-500/50 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
                 />
                 <p className="mt-2 text-xs text-slate-400">
                   Keep this secret - never share or commit to version control
@@ -529,13 +529,13 @@ export default function AWSConnection() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-200 transition hover:bg-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-6 py-3 font-semibold text-emerald-700 transition hover:bg-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? "Connecting..." : "Connect to AWS"}
               </button>
             </form>
 
-            <div className="mt-8 rounded-lg bg-slate-800/30 p-4">
+            <div className="mt-8 rounded-lg bg-slate-50/30 p-4">
               <p className="text-xs text-slate-300 font-semibold mb-3">
                 💡 How to create AWS credentials:
               </p>

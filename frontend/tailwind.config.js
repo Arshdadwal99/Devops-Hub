@@ -4,14 +4,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        shell: "#07111f",
-        aurora: "#59f6d2",
-        signal: "#67a4ff",
+        shell: "#f7f9fc",
+        aurora: "#0b76e1",
+        signal: "#0b76e1",
         alarm: "#ff6b6b",
-        glow: "#9c7dff",
+        glow: "#0b76e1",
       },
       boxShadow: {
-        panel: "0 24px 80px rgba(10, 17, 31, 0.45)",
+        panel: "0 10px 30px rgba(11,18,32,0.06)",
       },
       backgroundImage: {
         grid:

@@ -27,13 +27,13 @@ export default function JenkinsfilePreviewModal({
         <section
           role="dialog"
           aria-modal="true"
-          className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl"
+          className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
           onClick={(event) => event.stopPropagation()}
         >
-          <header className="flex items-start justify-between gap-4 border-b border-white/10 bg-slate-900/70 px-6 py-4">
+          <header className="flex items-start justify-between gap-4 border-b border-slate-200 bg-white/70 px-6 py-4">
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Generate Jenkins Pipeline</p>
-              <h2 className="mt-2 text-2xl font-bold text-slate-100">
+              <h2 className="mt-2 text-2xl font-bold text-slate-900">
                 {repository?.name || preview?.repo || "Repository"}
               </h2>
               <p className="mt-1 text-sm text-slate-400">Preview Jenkinsfile before saving</p>
@@ -41,7 +41,7 @@ export default function JenkinsfilePreviewModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-white/10 px-3 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+              className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-800 transition hover:bg-white/10"
             >
               Close
             </button>
@@ -62,9 +62,9 @@ export default function JenkinsfilePreviewModal({
             ) : preview ? (
               <div className="grid gap-5 lg:grid-cols-[0.35fr_0.65fr]">
                 <aside className="space-y-4">
-                  <div className="rounded-xl border border-white/10 bg-slate-900/70 p-4">
+                  <div className="rounded-xl border border-slate-200 bg-white/70 p-4">
                     <p className="text-xs uppercase tracking-[0.22em] text-slate-500">Detected Project</p>
-                    <h3 className="mt-2 text-xl font-semibold text-slate-100">{preview.projectType}</h3>
+                    <h3 className="mt-2 text-xl font-semibold text-slate-900">{preview.projectType}</h3>
                     <div className="mt-4 space-y-3 text-sm text-slate-300">
                       <Info label="Install" value={runtime.installCommand} />
                       <Info label="Tests" value={runtime.testCommand} />
@@ -75,7 +75,7 @@ export default function JenkinsfilePreviewModal({
                   </div>
 
                   <div className="rounded-xl border border-emerald-300/20 bg-emerald-500/10 p-4">
-                    <p className="text-sm font-semibold text-emerald-200">Jenkins Pipeline Generated ✅</p>
+                    <p className="text-sm font-semibold text-emerald-700">Jenkins Pipeline Generated ✅</p>
                     <div className="mt-3 space-y-2 text-sm text-emerald-100/90">
                       {(preview.stages || []).map((stage) => (
                         <div key={stage} className="rounded-lg border border-emerald-300/10 bg-emerald-500/10 px-3 py-2">
@@ -88,17 +88,17 @@ export default function JenkinsfilePreviewModal({
 
                 <div className="min-w-0 space-y-3">
                   <div>
-                    <p className="text-sm font-semibold text-slate-100">{preview.path}</p>
+                    <p className="text-sm font-semibold text-slate-900">{preview.path}</p>
                     <p className="text-xs text-slate-500">Declarative pipeline for {preview.branch || "main"}</p>
                   </div>
                   <textarea
                     value={jenkinsfile}
                     onChange={(event) => setJenkinsfile(event.target.value)}
-                    className="h-44 w-full resize-y rounded-xl border border-white/10 bg-slate-900 p-4 font-mono text-xs text-slate-200 outline-none transition focus:border-aurora/50"
+                    className="h-44 w-full resize-y rounded-xl border border-slate-200 bg-white p-4 font-mono text-xs text-slate-800 outline-none transition focus:border-aurora/50"
                     spellCheck="false"
                   />
-                  <div className="overflow-hidden rounded-xl border border-white/10">
-                    <pre className="max-h-[420px] overflow-auto bg-slate-900 p-4 text-xs leading-5 text-slate-200">
+                  <div className="overflow-hidden rounded-xl border border-slate-200">
+                    <pre className="max-h-[420px] overflow-auto bg-white p-4 text-xs leading-5 text-slate-800">
                       <code>{jenkinsfile}</code>
                     </pre>
                   </div>
@@ -107,13 +107,13 @@ export default function JenkinsfilePreviewModal({
             ) : null}
           </div>
 
-          <footer className="flex items-center justify-between gap-3 border-t border-white/10 bg-slate-900/70 px-6 py-4">
+          <footer className="flex items-center justify-between gap-3 border-t border-slate-200 bg-white/70 px-6 py-4">
             <p className="text-xs text-slate-500">Saved Jenkinsfile will be committed to GitHub and stored in DevOps Hub.</p>
             <div className="flex gap-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-white/10 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-white/10"
               >
                 Cancel
               </button>
@@ -137,7 +137,7 @@ function Info({ label, value }) {
   return (
     <div>
       <div className="text-xs uppercase tracking-[0.18em] text-slate-500">{label}</div>
-      <div className="mt-1 break-words font-mono text-xs text-slate-200">{value || "Not detected"}</div>
+      <div className="mt-1 break-words font-mono text-xs text-slate-800">{value || "Not detected"}</div>
     </div>
   );
 }

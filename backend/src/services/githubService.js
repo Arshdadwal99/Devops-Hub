@@ -1,4 +1,5 @@
 import axios from "axios";
+import mongoose from "mongoose";
 import { User } from "../models/User.js";
 import { config } from "../config.js";
 
@@ -11,6 +12,17 @@ const GITHUB_API_BASE = "https://api.github.com";
 // In production, use Redis or database
 const githubStateStore = new Map();
 const STATE_EXPIRY_MS = 10 * 60 * 1000; // 10 minutes
+
+// Local fallback users (created while MongoDB is unavailable) have
+// timestamp IDs that are not Mongo ObjectIds. Guard every lookup so
+// those sessions get a clear message instead of a CastError.
+async function findUserSafe(userId, select) {
+  if (!mongoose.isValidObjectId(userId) || mongoose.connection.readyState !== 1) {
+    return null;
+  }
+  const query = User.findById(userId);
+  return select ? query.select(select) : query;
+}
 
 /**
  * Generate and store OAuth state for user
@@ -147,7 +159,7 @@ export async function fetchGitHubUserInfo(accessToken) {
  */
 export async function connectGitHubAccount(userId, accessToken, githubUserInfo) {
   try {
-    const user = await User.findById(userId);
+    const user = await findUserSafe(userId);
     
     if (!user) {
       throw new Error("User not found");
@@ -186,10 +198,16 @@ export async function connectGitHubAccount(userId, accessToken, githubUserInfo) 
  */
 export async function getGitHubStatus(userId) {
   try {
-    const user = await User.findById(userId);
-    
+    const user = await findUserSafe(userId);
+
     if (!user) {
-      throw new Error("User not found");
+      return {
+        success: true,
+        githubConnected: Boolean(process.env.GITHUB_TOKEN),
+        githubUsername: null,
+        githubAvatar: null,
+        githubConnectedAt: null,
+      };
     }
 
     return {
@@ -210,7 +228,7 @@ export async function getGitHubStatus(userId) {
  */
 export async function disconnectGitHubAccount(userId) {
   try {
-    const user = await User.findById(userId);
+    const user = await findUserSafe(userId);
     
     if (!user) {
       throw new Error("User not found");
@@ -246,10 +264,11 @@ export async function disconnectGitHubAccount(userId) {
  */
 export async function getGitHubAccessToken(userId) {
   try {
-    const user = await User.findById(userId).select("+githubAccessToken");
+    const user = await findUserSafe(userId, "+githubAccessToken");
     
     if (!user || !user.githubAccessToken) {
-      throw new Error("GitHub not connected");
+      if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+      throw new Error("GitHub not connected. Connect GitHub from Settings, or set GITHUB_TOKEN in backend/.env for local development.");
     }
 
     return user.githubAccessToken;

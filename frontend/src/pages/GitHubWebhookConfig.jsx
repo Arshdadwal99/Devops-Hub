@@ -144,17 +144,17 @@ export default function GitHubWebhookConfig() {
       <button
         type="button"
         onClick={() => navigate("/github/repositories")}
-        className="mb-5 text-sm text-slate-400 transition hover:text-slate-200"
+        className="mb-5 text-sm text-slate-400 transition hover:text-slate-800"
       >
         Back to repositories
       </button>
 
-      <section className="rounded-lg border border-white/10 bg-slate-950 p-6">
-        <div className="border-b border-white/10 pb-5">
+      <section className="rounded-lg border border-slate-200 bg-white p-6">
+        <div className="border-b border-slate-200 pb-5">
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             GitHub Webhook
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-100">Configure GitHub Webhook</h1>
+          <h1 className="mt-1 text-2xl font-bold text-slate-900">Configure GitHub Webhook</h1>
           <p className="mt-2 text-sm text-slate-400">
             Connect GitHub push and pull request events to the Jenkins webhook endpoint.
           </p>
@@ -165,13 +165,13 @@ export default function GitHubWebhookConfig() {
         ) : (
           <div className="py-6">
             {error && (
-              <div className="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              <div className="mb-5 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
                 {error}
               </div>
             )}
 
             {success && (
-              <div className="mb-5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+              <div className="mb-5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-700">
                 {success}
               </div>
             )}
@@ -200,9 +200,9 @@ export default function GitHubWebhookConfig() {
 
 function InfoRow({ label, value }) {
   return (
-    <div className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-2">
+    <div className="rounded-lg border border-slate-800 bg-white px-3 py-2">
       <div className="text-xs uppercase tracking-wide text-slate-500">{label}</div>
-      <div className="mt-1 break-words text-slate-200">{value}</div>
+      <div className="mt-1 break-words text-slate-800">{value}</div>
     </div>
   );
 }

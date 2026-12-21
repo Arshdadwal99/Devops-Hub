@@ -11,9 +11,9 @@ function formatValue(value) {
 
 function Field({ label, value }) {
   return (
-    <div className="rounded-lg border border-slate-700/60 bg-slate-800/30 p-4">
+    <div className="rounded-lg border border-slate-700/60 bg-slate-50/30 p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</p>
-      <p className="mt-2 break-all font-mono text-sm text-slate-100">{value || "None"}</p>
+      <p className="mt-2 break-all font-mono text-sm text-slate-900">{value || "None"}</p>
     </div>
   );
 }
@@ -66,11 +66,11 @@ export default function AWSJobDebug() {
       <div className="mb-6">
         <button
           onClick={() => navigate(-1)}
-          className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200"
+          className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800"
         >
           Back
         </button>
-        <h1 className="text-3xl font-bold text-slate-100">Infrastructure Job Debug</h1>
+        <h1 className="text-3xl font-bold text-slate-900">Infrastructure Job Debug</h1>
         <p className="mt-2 break-all text-sm font-mono text-slate-400">{jobId}</p>
       </div>
 
@@ -95,16 +95,16 @@ export default function AWSJobDebug() {
 
           {debug.error && Object.keys(debug.error).length > 0 && (
             <section className="rounded-lg border border-red-500/30 bg-red-500/10 p-4">
-              <h2 className="mb-3 text-lg font-semibold text-red-200">Errors</h2>
-              <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded bg-slate-950/60 p-4 text-xs text-red-100">
+              <h2 className="mb-3 text-lg font-semibold text-red-600">Errors</h2>
+              <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded bg-white/60 p-4 text-xs text-red-100">
                 {JSON.stringify(debug.error, null, 2)}
               </pre>
             </section>
           )}
 
-          <section className="rounded-lg border border-slate-700/60 bg-slate-900/60">
+          <section className="rounded-lg border border-slate-700/60 bg-white/60">
             <div className="border-b border-slate-700/60 p-4">
-              <h2 className="text-lg font-semibold text-slate-100">Logs</h2>
+              <h2 className="text-lg font-semibold text-slate-900">Logs</h2>
             </div>
             <div className="max-h-[32rem] overflow-auto">
               {debugLogs.length === 0 && (
@@ -123,16 +123,16 @@ export default function AWSJobDebug() {
                   >
                     <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
                       <span>{new Date(timestamp).toLocaleString()}</span>
-                      {level && <span className="rounded bg-slate-800 px-2 py-1 uppercase">{level}</span>}
+                      {level && <span className="rounded bg-slate-50 px-2 py-1 uppercase">{level}</span>}
                       {isObject && log.awsOperation && (
                         <span className="rounded bg-blue-500/10 px-2 py-1 text-blue-200">
                           {log.awsOperation}
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-sm font-semibold text-slate-100">{getLogMessage(log)}</p>
+                    <p className="mt-2 text-sm font-semibold text-slate-900">{getLogMessage(log)}</p>
                     {details && Object.keys(details).length > 0 && (
-                      <pre className="mt-3 overflow-auto whitespace-pre-wrap rounded bg-slate-950/60 p-3 text-xs text-slate-300">
+                      <pre className="mt-3 overflow-auto whitespace-pre-wrap rounded bg-white/60 p-3 text-xs text-slate-300">
                         {JSON.stringify(details, null, 2)}
                       </pre>
                     )}

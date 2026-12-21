@@ -109,7 +109,7 @@ export default function DeploymentProgress({
             type="button"
             onClick={onClose}
             aria-label="Close deployment progress"
-            className="absolute right-4 top-4 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 text-sm font-semibold text-slate-300 transition hover:bg-slate-800 hover:text-slate-100"
+            className="absolute right-4 top-4 rounded-lg border border-slate-700 bg-white px-3 py-1 text-sm font-semibold text-slate-300 transition hover:bg-slate-50 hover:text-slate-900"
           >
             X
           </button>
@@ -121,7 +121,7 @@ export default function DeploymentProgress({
                 <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                   One-Click Deployment
                 </div>
-                <h2 className="mt-1 text-2xl font-bold text-slate-100">
+                <h2 className="mt-1 text-2xl font-bold text-slate-900">
                   {isComplete ? "✅ Deployment Complete" : isFailed ? "❌ Deployment Failed" : "🚀 Deploying Application"}
                 </h2>
                 <p className="mt-1 text-sm text-slate-400">
@@ -129,7 +129,7 @@ export default function DeploymentProgress({
                 </p>
                 {isComplete && deployedUrl && (
                   <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-100">
-                    <div className="text-xs font-semibold uppercase tracking-wide text-emerald-200/80">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-emerald-700/80">
                       Deployment IP
                     </div>
                     <a
@@ -152,7 +152,7 @@ export default function DeploymentProgress({
               <span className="font-semibold text-slate-300">Overall Progress</span>
               <span className="text-slate-400">{overallProgress}%</span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-slate-800">
+            <div className="h-2 overflow-hidden rounded-full bg-slate-50">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${overallProgress}%` }}
@@ -167,7 +167,7 @@ export default function DeploymentProgress({
           {/* Error Message */}
           {isFailed && error && (
             <div className="border-b border-slate-700 px-6 py-4">
-              <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-200">
+              <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-4 text-red-600">
                 <div className="font-semibold">Deployment Error</div>
                 <div className="mt-3 grid gap-2 text-sm">
                   <DetailRow label="Current Step" value={currentStep || "Unknown"} />
@@ -221,7 +221,7 @@ export default function DeploymentProgress({
                         ? "border-blue-400/30 bg-blue-500/10"
                         : isPhaseDone
                           ? "border-emerald-400/30 bg-emerald-500/10"
-                          : "border-slate-700 bg-slate-900/50"
+                          : "border-slate-700 bg-white/50"
                   }`}
                 >
                   {/* Phase Header */}
@@ -240,7 +240,7 @@ export default function DeploymentProgress({
                           }
                         />
                         <div>
-                          <div className="font-semibold text-slate-100">
+                          <div className="font-semibold text-slate-900">
                             Phase {phaseNumber}: {phase.name}
                           </div>
                           <div className="text-xs text-slate-400">{phase.description}</div>
@@ -277,8 +277,8 @@ export default function DeploymentProgress({
 
           {logs.length > 0 && (
             <div className="border-t border-slate-700 px-6 py-4">
-              <div className="mb-2 text-sm font-semibold text-slate-200">Live Logs</div>
-              <div className="max-h-40 overflow-y-auto rounded-lg border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-300">
+              <div className="mb-2 text-sm font-semibold text-slate-800">Live Logs</div>
+              <div className="max-h-40 overflow-y-auto rounded-lg border border-slate-700 bg-white p-3 font-mono text-xs text-slate-300">
                 {logs.map((log, index) => (
                   <div key={`${log.timestamp || "log"}-${index}`} className="mb-1 last:mb-0">
                     <span className="text-slate-500">
@@ -296,8 +296,8 @@ export default function DeploymentProgress({
           {/* Deployment ID */}
           {deploymentId && (
             <div className="border-t border-slate-700 px-6 py-3">
-              <div className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-400">
-                Deployment ID: <span className="font-mono text-slate-200">{deploymentId}</span>
+              <div className="rounded-lg border border-slate-700 bg-white px-3 py-2 text-xs text-slate-400">
+                Deployment ID: <span className="font-mono text-slate-800">{deploymentId}</span>
               </div>
             </div>
           )}
@@ -326,7 +326,7 @@ export default function DeploymentProgress({
                 </button>
                 <button
                   onClick={onClose}
-                  className="rounded-lg bg-slate-800 px-6 py-2 font-semibold text-slate-100 transition hover:bg-slate-700"
+                  className="rounded-lg bg-slate-50 px-6 py-2 font-semibold text-slate-900 transition hover:bg-slate-700"
                 >
                   Close
                 </button>
@@ -335,7 +335,7 @@ export default function DeploymentProgress({
             {!isComplete && !isFailed && (
               <button
                 disabled
-                className="rounded-lg bg-slate-800 px-6 py-2 font-semibold text-slate-100 opacity-50"
+                className="rounded-lg bg-slate-50 px-6 py-2 font-semibold text-slate-900 opacity-50"
               >
                 Deployment in Progress...
               </button>
@@ -373,7 +373,7 @@ function PhaseIndicator({ phase, status }) {
   }
 
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-slate-900 text-xs font-semibold text-slate-400">
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-600 bg-white text-xs font-semibold text-slate-400">
       {phase}
     </div>
   );

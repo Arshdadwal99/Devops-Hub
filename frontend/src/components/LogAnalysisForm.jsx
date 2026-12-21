@@ -65,7 +65,7 @@ export default function LogAnalysisForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
-      className="rounded-2xl border border-white/10 bg-slate-950/50 backdrop-blur-xl p-8"
+      className="rounded-2xl border border-slate-200 bg-white/50 backdrop-blur-xl p-8"
     >
       {/* Header */}
       <h3 className="text-2xl font-bold text-white mb-6">
@@ -80,7 +80,7 @@ export default function LogAnalysisForm() {
           className="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4"
         >
           <p className="font-semibold text-red-300">Analysis Failed</p>
-          <p className="text-sm mt-2 text-red-200">{error}</p>
+          <p className="text-sm mt-2 text-red-600">{error}</p>
         </motion.div>
       )}
 
@@ -94,7 +94,7 @@ export default function LogAnalysisForm() {
         >
           {/* Pipeline ID Input */}
           <div>
-            <label className="block text-sm font-semibold text-slate-200 mb-2">
+            <label className="block text-sm font-semibold text-slate-800 mb-2">
               Pipeline ID (Optional)
             </label>
             <input
@@ -102,13 +102,13 @@ export default function LogAnalysisForm() {
               value={pipelineId}
               onChange={(e) => setPipelineId(e.target.value)}
               placeholder="e.g., deploy-prod, test-main"
-              className="w-full px-4 py-3 bg-slate-900/50 border border-white/10 rounded-xl text-slate-100 placeholder-slate-400 focus:outline-none focus:border-aurora/50 focus:bg-slate-900/80 transition-all"
+              className="w-full px-4 py-3 bg-white/50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-aurora/50 focus:bg-white/80 transition-all"
             />
           </div>
 
           {/* Logs Textarea */}
           <div>
-            <label className="block text-sm font-semibold text-slate-200 mb-2">
+            <label className="block text-sm font-semibold text-slate-800 mb-2">
               CI/CD Logs
             </label>
             <textarea
@@ -116,7 +116,7 @@ export default function LogAnalysisForm() {
               onChange={(e) => setLogs(e.target.value)}
               placeholder="Paste your CI/CD logs here. Include errors, warnings, and test output..."
               rows={12}
-              className="w-full px-4 py-3 bg-slate-900/50 border border-white/10 rounded-xl text-slate-100 placeholder-slate-400 font-mono text-sm focus:outline-none focus:border-aurora/50 focus:bg-slate-900/80 transition-all resize-none"
+              className="w-full px-4 py-3 bg-white/50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 font-mono text-sm focus:outline-none focus:border-aurora/50 focus:bg-white/80 transition-all resize-none"
             />
             <p className="text-xs text-slate-400 mt-2">
               Maximum 1MB. Logs are analyzed for errors, warnings, failures, timeouts, and test results.
@@ -170,7 +170,7 @@ export default function LogAnalysisForm() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleReset}
-              className="bg-slate-800/50 hover:bg-slate-700/50 text-slate-200 font-semibold py-3 px-6 rounded-xl transition-colors duration-200 border border-white/10"
+              className="bg-slate-50/50 hover:bg-slate-700/50 text-slate-800 font-semibold py-3 px-6 rounded-xl transition-colors duration-200 border border-slate-200"
             >
               Analyze New Logs
             </motion.button>
@@ -186,7 +186,7 @@ export default function LogAnalysisForm() {
                 a.download = `analysis-${Date.now()}.json`;
                 a.click();
               }}
-              className="bg-gradient-to-r from-emerald-600/20 to-emerald-500/20 hover:from-emerald-600/30 hover:to-emerald-500/30 text-emerald-200 font-semibold py-3 px-6 rounded-xl transition-colors duration-200 border border-emerald-500/30"
+              className="bg-gradient-to-r from-emerald-600/20 to-emerald-500/20 hover:from-emerald-600/30 hover:to-emerald-500/30 text-emerald-700 font-semibold py-3 px-6 rounded-xl transition-colors duration-200 border border-emerald-500/30"
             >
               📥 Download Report
             </motion.button>

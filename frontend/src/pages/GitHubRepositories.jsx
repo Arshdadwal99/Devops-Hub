@@ -92,18 +92,18 @@ export default function GitHubRepositories() {
         <div>
           <button
             onClick={() => navigate("/integrations")}
-            className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-200"
+            className="mb-4 inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-slate-800"
           >
             Back to integrations
           </button>
-          <h1 className="text-4xl font-bold text-slate-100">Deploy a Repository</h1>
+          <h1 className="text-4xl font-bold text-slate-900">Deploy a Repository</h1>
           <p className="mt-2 max-w-2xl text-slate-400">
             Pick a GitHub repository. DevOps Hub handles the CI/CD setup, credentials, pipeline, and deployment behind the scenes.
           </p>
         </div>
         <button
           onClick={fetchRepositories}
-          className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-800"
+          className="rounded-lg border border-slate-700 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50"
         >
           Refresh
         </button>
@@ -116,14 +116,14 @@ export default function GitHubRepositories() {
       )}
 
       {repositories.length === 0 ? (
-        <div className="rounded-lg border border-white/10 bg-slate-950 p-12 text-center">
+        <div className="rounded-lg border border-slate-200 bg-white p-12 text-center">
           <h3 className="text-lg font-semibold text-slate-300">No Repositories Found</h3>
           <p className="mt-2 text-slate-400">
             Connect GitHub or refresh the repository list to start a deployment.
           </p>
           <button
             onClick={fetchRepositories}
-            className="mt-4 inline-block rounded-lg border border-slate-600 bg-slate-800 px-4 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-700"
+            className="mt-4 inline-block rounded-lg border border-slate-600 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-700"
           >
             Refresh Repositories
           </button>
@@ -175,14 +175,14 @@ export default function GitHubRepositories() {
 
 function RepositoryCard({ repository, analyzing, deploying, onAnalyze, onDeploy }) {
   return (
-    <article className="flex min-h-[260px] flex-col rounded-lg border border-slate-800 bg-slate-950 p-5 transition hover:border-slate-600 hover:bg-slate-900">
+    <article className="flex min-h-[260px] flex-col rounded-lg border border-slate-800 bg-white p-5 transition hover:border-slate-600 hover:bg-white">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <a
             href={repository.htmlUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="block truncate text-lg font-semibold text-slate-100 transition hover:text-aurora"
+            className="block truncate text-lg font-semibold text-slate-900 transition hover:text-aurora"
           >
             {repository.name}
           </a>
@@ -191,7 +191,7 @@ function RepositoryCard({ repository, analyzing, deploying, onAnalyze, onDeploy 
           </p>
         </div>
         {repository.language && (
-          <span className="shrink-0 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs font-semibold text-slate-300">
+          <span className="shrink-0 rounded border border-slate-700 bg-white px-2 py-1 text-xs font-semibold text-slate-300">
             {repository.language}
           </span>
         )}
@@ -215,7 +215,7 @@ function RepositoryCard({ repository, analyzing, deploying, onAnalyze, onDeploy 
         <button
           onClick={onAnalyze}
           disabled={analyzing || deploying}
-          className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm font-semibold text-slate-100 transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex-1 rounded-lg border border-slate-700 bg-white px-3 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {analyzing ? "Analyzing..." : "Analyze"}
         </button>
@@ -233,9 +233,9 @@ function RepositoryCard({ repository, analyzing, deploying, onAnalyze, onDeploy 
 
 function RepoStat({ label, value }) {
   return (
-    <div className="rounded border border-slate-800 bg-slate-900 px-3 py-2">
+    <div className="rounded border border-slate-800 bg-white px-3 py-2">
       <div className="truncate text-slate-500">{label}</div>
-      <div className="mt-1 truncate font-semibold text-slate-200">{value}</div>
+      <div className="mt-1 truncate font-semibold text-slate-800">{value}</div>
     </div>
   );
 }
